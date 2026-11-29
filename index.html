@@ -2007,27 +2007,64 @@
     <!-- ========================================== -->
     <!-- FOOTER -->
     <!-- ========================================== -->
-    <footer class="bg-sanvalas-950 text-white/80 border-t border-white/10 mt-10 w-full">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="flex items-center gap-2.5">
-                <div class="flex items-center gap-1 bg-white/10 px-1.5 py-1 rounded-lg border border-white/15">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <img id="footerLogoMtsImg" src="" alt="MTsN 14" class="hidden w-full h-full object-contain">
+    <footer class="bg-[#0d3326] text-white/90 border-t border-white/10 mt-10 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <!-- Sisi Kiri: Pill Logo MTsN 14 & OSIS + SANVALAS STORY / MTsN 14 Jakarta Timur -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 bg-white/10 px-2.5 py-1.5 rounded-full border border-white/15 shadow-xs">
+                    <div class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 flex items-center justify-center">
+                        <img id="footerLogoMtsImg" src="" alt="Logo MTsN 14" class="hidden w-full h-full object-contain">
                         <svg id="footerLogoMtsSvg" viewBox="0 0 120 132" class="w-full h-full">
-                            <path d="M60 6 C82 17, 102 21, 108 23 C109 68, 92 96, 60 110 C28 96, 11 68, 12 23 C18 21, 38 17, 60 6 Z" fill="#0088ff" stroke="#fde047" stroke-width="5"/>
-                            <text x="60" y="36" text-anchor="middle" fill="#fde047" font-family="Georgia,serif" font-weight="900" font-size="16">MTsN 14</text>
+                            <path d="M60 6 C82 17, 102 21, 108 23 C109 68, 92 96, 60 110 C28 96, 11 68, 12 23 C18 21, 38 17, 60 6 Z" fill="#0088ff" stroke="#fde047" stroke-width="4.5"/>
+                            <text x="60" y="34" text-anchor="middle" fill="#fde047" font-family="Georgia, serif" font-weight="900" font-size="16.5">MTs N 14</text>
+                            <path d="M48 92 C29 83, 22 61, 33 41" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M72 92 C91 83, 98 61, 87 41" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+                            <polygon points="58,44 62,44 64,79 56,79" fill="#f1f5f9"/>
+                            <polygon points="48,79 72,79 68,84 52,84" fill="#d97706"/>
+                            <path d="M60 35 C62 38, 62 41, 60 42 C58 41, 58 38, 60 35 Z" fill="#f59e0b"/>
+                            <rect x="48" y="85" width="24" height="10" rx="2" fill="#fde047" stroke="#0f172a" stroke-width="1.2"/>
+                            <text x="60" y="92" text-anchor="middle" fill="#14532d" font-family="sans-serif" font-weight="900" font-size="6">SMART</text>
+                            <path d="M21 101 Q60 120 99 101 L95 113 Q60 130 25 113 Z" fill="#1e40af" stroke="#fde047" stroke-width="1.5"/>
+                            <text x="60" y="116" text-anchor="middle" fill="#fde047" font-family="Georgia, serif" font-weight="900" font-size="7.3">JAKARTA TIMUR</text>
                         </svg>
                     </div>
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <img id="footerLogoOsisImg" src="" alt="OSIS" class="hidden w-full h-full object-contain">
+                    <div class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 flex items-center justify-center">
+                        <img id="footerLogoOsisImg" src="" alt="Logo OSIS MTsN 14" class="hidden w-full h-full object-contain">
                         <svg id="footerLogoOsisSvg" viewBox="0 0 120 132" class="w-full h-full">
-                            <path d="M60 7 C84 20, 104 23, 109 25 C109 73, 90 102, 60 122 C30 102, 11 73, 11 25 C16 23, 36 20, 60 7 Z" fill="#b91c1c" stroke="#ffffff" stroke-width="5"/>
+                            <defs>
+                                <clipPath id="osisShieldClipFooter">
+                                    <path d="M60 7 C84 20, 104 23, 109 25 C109 73, 90 102, 60 122 C30 102, 11 73, 11 25 C16 23, 36 20, 60 7 Z"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#osisShieldClipFooter)">
+                                <rect x="0" y="0" width="120" height="132" fill="#ffffff"/>
+                                <polygon points="0,0 120,0 0,124" fill="#b91c1c"/>
+                            </g>
+                            <path d="M60 7 C84 20, 104 23, 109 25 C109 73, 90 102, 60 122 C30 102, 11 73, 11 25 C16 23, 36 20, 60 7 Z" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+                            <path d="M60 7 C84 20, 104 23, 109 25 C109 73, 90 102, 60 122 C30 102, 11 73, 11 25 C16 23, 36 20, 60 7 Z" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                            <path d="M24 41 Q41 53 60 56 Q79 53 96 41 Q90 66 60 76 Q30 66 24 41 Z" fill="#0284c7"/>
+                            <polygon points="60,40 78,53 71,74 49,74 42,53" fill="#15803d" stroke="#fde047" stroke-width="1.5"/>
+                            <circle cx="60" cy="47" r="2.5" fill="#fde047"/>
+                            <rect x="53" y="53" width="14" height="10" rx="1" fill="#ffffff"/>
+                            <text x="60" y="109" text-anchor="middle" fill="#0284c7" font-family="sans-serif" font-weight="900" font-size="9.5">SMART</text>
                         </svg>
                     </div>
                 </div>
-                <span onclick="handleSecretFooterClick()" class="font-bold text-white cursor-default select-none">&copy; 2026 SANVALAS STORY &bull; Tim Kreatif OSIS MTsN 14 Jakarta Timur</span>
+                <div class="leading-tight">
+                    <div class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-white uppercase">SANVALAS STORY</div>
+                    <div class="text-[11px] text-white/75 font-medium">MTsN 14 Jakarta Timur</div>
+                </div>
             </div>
-            <div class="text-white/60">Kreatif &bull; Informatif &bull; Positif</div>
+
+            <!-- Tengah: Kreatif • Informatif • Positif -->
+            <div class="text-white/90 font-medium tracking-wide text-center">
+                Kreatif &nbsp;&bull;&nbsp; Informatif &nbsp;&bull;&nbsp; Positif
+            </div>
+
+            <!-- Sisi Kanan: © 2026 SANVALAS STORY (Ketuk 3x untuk Masuk Mode Redaksi) -->
+            <div onclick="handleSecretFooterClick()" class="text-white/80 font-medium cursor-default select-none text-right">
+                &copy; 2026 SANVALAS STORY
+            </div>
         </div>
     </footer>
 
@@ -2057,7 +2094,7 @@
         const db = firebase.firestore();
         const storage = firebase.storage();
 
-        const CREATOR_PIN = 'sanvalas14';
+        const CREATOR_PINS = ['1414', 'mtsn14'];
         const SETTINGS_CACHE_KEY = 'sanvalas_settings_cache_v3';
         let currentGoogleUser = null;
         let pendingAfterLoginAction = null;
@@ -3619,8 +3656,8 @@
 
         function verifyCreatorPin(e) {
             e.preventDefault();
-            const val = document.getElementById('creatorPinInput').value.trim();
-            if (val.toLowerCase() === CREATOR_PIN.toLowerCase()) {
+            const val = document.getElementById('creatorPinInput').value.trim().toLowerCase();
+            if (CREATOR_PINS.includes(val)) {
                 isCreatorAuthenticated = true;
                 closeModal('creatorLoginModal');
                 setAppMode('edit');
