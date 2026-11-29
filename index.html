@@ -1740,11 +1740,23 @@
                 </div>
                 <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="font-extrabold text-slate-800">Foto Cover &amp; Video (Upload Foto jadi Thumbnail Utama)</label>
-                        <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shadow-2xs">
+                        <div>
+                            <label class="font-extrabold text-slate-800 block">Foto Cover &amp; Video (Tanpa Batas Maksimal)</label>
+                            <span class="text-[10px] text-emerald-800 font-semibold">Bisa pilih banyak foto &amp; video sekaligus tanpa batas jumlah maupun ukuran!</span>
+                        </div>
+                        <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shadow-2xs shrink-0">
                             <i class="fa-solid fa-photo-film"></i> Upload Foto / Video
                             <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMultiFileUploadToEditor(event)">
                         </label>
+                    </div>
+                    <div id="editorUploadProgressWrap" class="hidden space-y-1 bg-white p-2.5 rounded-xl border border-emerald-200">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-emerald-900">
+                            <span id="editorUploadProgressLabel"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Mengunggah media...</span>
+                            <span id="editorUploadProgressPct">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-emerald-100 rounded-full overflow-hidden">
+                            <div id="editorUploadProgressBar" class="h-full bg-emerald-700 transition-all duration-200" style="width: 0%"></div>
+                        </div>
                     </div>
                     <div class="flex gap-2">
                         <input id="editArticleImage" type="text" placeholder="Tempel link Instagram Reels, TikTok, YouTube, atau MP4..." class="flex-1 rounded-xl bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:border-emerald-700">
@@ -1771,7 +1783,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h3 class="text-base font-extrabold text-slate-900">Kirim Karyamu ke SANVALAS STORY</h3>
-                    <p class="text-[11px] text-slate-500">Kirim link Instagram, TikTok, YouTube, atau upload file foto/video langsung</p>
+                    <p class="text-[11px] text-slate-500">Upload banyak foto/video tanpa batas atau tempel link Instagram, TikTok, YouTube</p>
                 </div>
                 <button type="button" onclick="closeModal('submitWorkModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -1794,11 +1806,23 @@
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-slate-700">Link Video (IG/TikTok/YT) atau Upload File</span>
-                        <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5">
+                        <div>
+                            <span class="font-bold text-slate-700 block">Link Video atau Upload Foto / Video</span>
+                            <span class="text-[10px] text-emerald-800 font-semibold">Bebas upload sebanyak-banyaknya tanpa batas!</span>
+                        </div>
+                        <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shrink-0">
                             <i class="fa-solid fa-photo-film"></i> Pilih Foto / Video
                             <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleStudentMultiFileUpload(event)">
                         </label>
+                    </div>
+                    <div id="subUploadProgressWrap" class="hidden space-y-1 bg-white p-2 rounded-xl border border-emerald-200">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-emerald-900">
+                            <span id="subUploadProgressLabel"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Mengunggah...</span>
+                            <span id="subUploadProgressPct">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-emerald-100 rounded-full overflow-hidden">
+                            <div id="subUploadProgressBar" class="h-full bg-emerald-700 transition-all duration-200" style="width: 0%"></div>
+                        </div>
                     </div>
                     <input id="subImage" type="text" placeholder="Tempel link video Instagram, TikTok, YouTube, atau Google Drive..." class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:border-emerald-700">
                     <div id="subPhotosPreview" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1"></div>
@@ -1852,11 +1876,23 @@
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-slate-700">Link Video (IG/TikTok/YT) atau Upload File</span>
-                        <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5">
+                        <div>
+                            <span class="font-bold text-slate-700 block">Link Video atau Upload Foto / Video</span>
+                            <span class="text-[10px] text-emerald-800 font-semibold">Bebas upload sebanyak-banyaknya tanpa batas!</span>
+                        </div>
+                        <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shrink-0">
                             <i class="fa-solid fa-photo-film"></i> Pilih Foto / Video
                             <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handlePrestasiMultiFileUpload(event)">
                         </label>
+                    </div>
+                    <div id="presUploadProgressWrap" class="hidden space-y-1 bg-white p-2 rounded-xl border border-emerald-200">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-emerald-900">
+                            <span id="presUploadProgressLabel"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Mengunggah...</span>
+                            <span id="presUploadProgressPct">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-emerald-100 rounded-full overflow-hidden">
+                            <div id="presUploadProgressBar" class="h-full bg-emerald-700 transition-all duration-200" style="width: 0%"></div>
+                        </div>
                     </div>
                     <input id="presImage" type="text" placeholder="Tempel link dokumentasi Instagram, TikTok, YouTube, atau foto..." class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:border-emerald-700">
                     <div id="presPhotosPreview" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1"></div>
@@ -2175,25 +2211,105 @@
             return [...photosOnly, ...videosOnly];
         }
 
-        async function uploadMediaFileToCloud(file, folder = 'uploads') {
-            if (file.type.startsWith('video/')) {
-                try {
-                    const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-                    const storageRef = storage.ref().child(`sanvalas_${folder}/${safeName}`);
-                    const snap = await storageRef.put(file);
-                    return await snap.ref.getDownloadURL();
-                } catch (storageErr) {
-                    if (file.size <= 750 * 1024) {
-                        return await new Promise((resolve) => {
-                            const r = new FileReader();
-                            r.onload = ev => resolve(ev.target.result);
-                            r.readAsDataURL(file);
-                        });
-                    }
-                    throw new Error('Aktifkan Firebase Storage di console.firebase.google.com atau tempel link video IG / TikTok / YouTube.');
+        // Konversi file gambar ke Blob terkompresi agar cepat diunggah ke Firebase Storage tanpa batas jumlah file
+        function compressImageFileToBlob(file, maxWidth = 1440, quality = 0.84) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.toBlob((blob) => {
+                            if (blob) {
+                                resolve(blob);
+                            } else {
+                                resolve(file);
+                            }
+                        }, 'image/jpeg', quality);
+                    };
+                    img.onerror = () => resolve(file);
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => resolve(file);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function updateUploadProgressUI(prefix, isVisible, labelText = '', pct = 0) {
+            const wrap = document.getElementById(`${prefix}UploadProgressWrap`);
+            const label = document.getElementById(`${prefix}UploadProgressLabel`);
+            const pctEl = document.getElementById(`${prefix}UploadProgressPct`);
+            const bar = document.getElementById(`${prefix}UploadProgressBar`);
+            if (!wrap) return;
+            if (!isVisible) {
+                wrap.classList.add('hidden');
+                return;
+            }
+            wrap.classList.remove('hidden');
+            if (label) label.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> ${labelText}`;
+            if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
+            if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }
+
+        // Upload foto maupun video langsung ke Firebase Storage (URL ringan, bebas batas maksimal jumlah & ukuran)
+        async function uploadMediaFileToCloud(file, folder = 'uploads', onProgress = null) {
+            const isVideo = file.type && file.type.startsWith('video/');
+            const uniqueSuffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            const cleanBaseName = (file.name || (isVideo ? 'video.mp4' : 'photo.jpg')).replace(/[^a-zA-Z0-9._-]/g, '_');
+
+            try {
+                let uploadPayload = file;
+                let storagePath = `sanvalas_${folder}/${uniqueSuffix}_${cleanBaseName}`;
+
+                if (!isVideo) {
+                    uploadPayload = await compressImageFileToBlob(file, 1440, 0.84);
+                    storagePath = `sanvalas_${folder}/${uniqueSuffix}_${cleanBaseName.replace(/\.[^.]+$/, '')}.jpg`;
                 }
-            } else {
-                return await compressImageFileToDataURL(file, 1000, 0.78);
+
+                const storageRef = storage.ref().child(storagePath);
+                const uploadTask = storageRef.put(uploadPayload, {
+                    contentType: isVideo ? (file.type || 'video/mp4') : 'image/jpeg'
+                });
+
+                return await new Promise((resolve, reject) => {
+                    uploadTask.on(
+                        'state_changed',
+                        (snapshot) => {
+                            if (typeof onProgress === 'function' && snapshot.totalBytes > 0) {
+                                const pct = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                                onProgress(pct);
+                            }
+                        },
+                        (error) => reject(error),
+                        async () => {
+                            const downloadUrl = await uploadTask.snapshot.ref.getDownloadURL();
+                            resolve(downloadUrl);
+                        }
+                    );
+                });
+            } catch (storageErr) {
+                console.warn('Firebase Storage fallback:', storageErr);
+                if (!isVideo) {
+                    return await compressImageFileToDataURL(file, 900, 0.72);
+                }
+                if (file.size <= 750 * 1024) {
+                    return await new Promise((resolve) => {
+                        const r = new FileReader();
+                        r.onload = ev => resolve(ev.target.result);
+                        r.readAsDataURL(file);
+                    });
+                }
+                throw new Error('Gagal mengunggah ke Firebase Storage. Pastikan Rules Storage mengizinkan upload atau tempel link video IG / TikTok / YouTube.');
             }
         }
 
@@ -3388,172 +3504,92 @@
             }
             await saveCloudSettings();
             renderArticles();
-            showToast(`Kategori "${removed.name}" dihapus`);
+            showToast(`Kategori "${removed.name}" dihapus.`);
         }
 
-        function setActiveNavIndicator(targetEl) {
-            const navLinks = document.querySelectorAll('#desktopMainNav .nav-link');
-            const activeClasses = ['nav-active', 'text-white', 'font-semibold', 'relative', "after:content-['']", 'after:absolute', 'after:bottom-0', 'after:left-0', 'after:w-full', 'after:h-[2.5px]', 'after:bg-white', 'after:rounded-full'];
-            navLinks.forEach(link => {
-                link.classList.remove(...activeClasses);
-            });
-            if (targetEl) {
-                targetEl.classList.add(...activeClasses);
-            }
-        }
+        // ==========================================
+        // SECRET ACCESS & AUTHENTICATION
+        // ==========================================
+        let footerTapCount = 0;
+        let footerTapTimer = null;
 
-        function setActiveCategory(cat) {
-            activeCategory = cat;
-            renderCategoriesBar();
-
-            const resetBtn = document.getElementById('resetCategoryBtn');
-            const badge = document.getElementById('activeFilterBadge');
-
-            if (cat === 'Semua') {
-                resetBtn.classList.add('hidden');
-                badge.classList.add('hidden');
-            } else {
-                resetBtn.classList.remove('hidden');
-                badge.textContent = `Kategori: ${cat}`;
-                badge.classList.remove('hidden');
-            }
-            renderArticles();
-        }
-
-        function filterByNav(cat, navEl) {
-            if (navEl) {
-                setActiveNavIndicator(navEl);
-            } else {
-                const mapByCat = {
-                    'Semua': 'navLinkKonten',
-                    'Dokumentasi': 'navLinkDokumentasi',
-                    'Prestasi': 'navLinkPrestasi',
-                    'Karya Siswa': 'navLinkKarya'
-                };
-                const found = document.getElementById(mapByCat[cat] || 'navLinkBeranda');
-                if (found) setActiveNavIndicator(found);
-            }
-            setActiveCategory(cat);
-            if (navEl && navEl.id === 'navLinkBeranda') {
-                scrollToSection('beranda');
-            } else {
-                scrollToSection('konten');
+        function handleSecretFooterClick() {
+            if (isCreatorAuthenticated) return;
+            footerTapCount++;
+            clearTimeout(footerTapTimer);
+            footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1600);
+            if (footerTapCount >= 3) {
+                footerTapCount = 0;
+                openLoginModal();
             }
         }
 
         function checkSecretUrlAccess() {
             const hash = (window.location.hash || '').toLowerCase();
             const params = new URLSearchParams(window.location.search);
-            const aksesParam = (params.get('akses') || '').toLowerCase();
-
-            if (
-                hash === '#redaksi' ||
-                hash === '#timkreatif' ||
-                hash === '#admin' ||
-                aksesParam === 'timkreatif' ||
-                aksesParam === 'redaksi'
-            ) {
-                openCreatorLoginModal();
+            if (hash === '#redaksi' || hash === '#creator' || hash === '#admin' || params.get('redaksi') === '1') {
+                if (!isCreatorAuthenticated) {
+                    openLoginModal();
+                } else {
+                    setAppMode('edit');
+                }
             }
         }
 
-        let footerClickCount = 0;
-        let footerClickTimer = null;
-        function handleSecretFooterClick() {
-            footerClickCount++;
-            clearTimeout(footerClickTimer);
-            if (footerClickCount >= 3) {
-                footerClickCount = 0;
-                openCreatorLoginModal();
-            } else {
-                footerClickTimer = setTimeout(() => {
-                    footerClickCount = 0;
-                }, 900);
-            }
-        }
+        window.addEventListener('hashchange', checkSecretUrlAccess);
 
-        function openCreatorLoginModal() {
-            if (isCreatorAuthenticated) {
-                setAppMode('edit');
-                return;
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+                e.preventDefault();
+                if (!isCreatorAuthenticated) {
+                    openLoginModal();
+                } else {
+                    setAppMode(currentMode === 'edit' ? 'preview' : 'edit');
+                }
             }
-            const pinInput = document.getElementById('creatorPinInput');
-            const errEl = document.getElementById('pinErrorMsg');
-            if (pinInput) pinInput.value = '';
-            if (errEl) errEl.classList.add('hidden');
+        });
+
+        function openLoginModal() {
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('creatorPinInput').value = '';
             openModal('creatorLoginModal');
-            setTimeout(() => {
-                if (pinInput) pinInput.focus();
-            }, 80);
+            setTimeout(() => document.getElementById('creatorPinInput').focus(), 100);
         }
 
         function closeLoginModal() {
             closeModal('creatorLoginModal');
-            try {
-                if (['#redaksi', '#timkreatif', '#admin'].includes((window.location.hash || '').toLowerCase())) {
-                    window.location.hash = '';
-                }
-            } catch (err) {}
+            if (!isCreatorAuthenticated && window.location.hash === '#redaksi') {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
         }
 
         function verifyCreatorPin(e) {
             e.preventDefault();
-            const pin = document.getElementById('creatorPinInput').value.trim().toLowerCase();
-            if (pin === CREATOR_PIN || pin === '1414' || pin === 'admin') {
-                unlockCreatorMode();
+            const val = document.getElementById('creatorPinInput').value.trim();
+            if (val.toLowerCase() === CREATOR_PIN.toLowerCase()) {
+                isCreatorAuthenticated = true;
+                closeModal('creatorLoginModal');
+                setAppMode('edit');
             } else {
                 document.getElementById('pinErrorMsg').classList.remove('hidden');
             }
         }
 
-        function unlockCreatorMode() {
-            isCreatorAuthenticated = true;
-            closeModal('creatorLoginModal');
-            try {
-                window.location.hash = 'redaksi';
-            } catch (err) {}
-            setAppMode('edit');
-        }
-
         function setAppMode(mode) {
-            currentMode = mode;
-            const isCreator = mode === 'edit';
-            if (isCreator) {
-                document.body.classList.add('is-creator-mode');
-                showToast('Mode Tim Kreatif Aktif: Semua perubahan langsung tersimpan online!');
-            } else {
-                document.body.classList.remove('is-creator-mode');
-                showToast('Berhasil keluar ke Tampilan Pengunjung');
-            }
-            renderArticles();
-        }
-
-        function handleSearch(val) {
-            const trimmed = val.trim();
-            if (trimmed.toLowerCase() === '/redaksi' || trimmed.toLowerCase() === '/admin') {
-                const deskInput = document.getElementById('searchInput');
-                const mobInput = document.getElementById('mobileSearchInput');
-                if (deskInput) deskInput.value = '';
-                if (mobInput) mobInput.value = '';
-                currentSearchQuery = '';
-                renderArticles();
-                openCreatorLoginModal();
+            if (mode === 'edit' && !isCreatorAuthenticated) {
+                openLoginModal();
                 return;
             }
-            currentSearchQuery = trimmed;
-            renderArticles();
-        }
-
-        function handleSearchKeydown(e) {
-            if (e.key === 'Enter') {
-                const val = e.target.value.trim().toLowerCase();
-                if (val === '/redaksi' || val === '/admin' || val === '#redaksi') {
-                    e.preventDefault();
-                    e.target.value = '';
-                    currentSearchQuery = '';
-                    openCreatorLoginModal();
-                }
+            currentMode = mode;
+            const body = document.body;
+            if (mode === 'edit') {
+                body.classList.add('is-creator-mode');
+                showToast('Mode Tim Kreatif Aktif! Tersambung ke Cloud Firestore.');
+            } else {
+                body.classList.remove('is-creator-mode');
+                showToast('Anda keluar dari Mode Tim Kreatif.');
             }
+            renderArticles();
         }
 
         function openAccessGuideModal() {
@@ -3563,11 +3599,287 @@
             openModal('accessGuideModal');
         }
 
-        function copyUrlFromInput(inputId, msg) {
-            const el = document.getElementById(inputId);
-            el.select();
+        function copyUrlFromInput(inputId, successMsg) {
+            const input = document.getElementById(inputId);
+            input.select();
             document.execCommand('copy');
-            showToast(msg);
+            showToast(successMsg);
+        }
+
+        // ==========================================
+        // RENDER ARTICLES GRID
+        // ==========================================
+        function setCardSizeMode(size) {
+            cardSizeMode = size;
+            const largeBtn = document.getElementById('viewSizeLargeBtn');
+            const compactBtn = document.getElementById('viewSizeCompactBtn');
+            if (size === 'compact') {
+                compactBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition bg-[#285444] text-white shadow-xs flex items-center gap-1';
+                largeBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition text-slate-700 hover:text-slate-950 flex items-center gap-1';
+            } else {
+                largeBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition bg-[#285444] text-white shadow-xs flex items-center gap-1';
+                compactBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition text-slate-700 hover:text-slate-950 flex items-center gap-1';
+            }
+            renderArticles();
+        }
+
+        function renderArticles() {
+            const grid = document.getElementById('articlesGrid');
+            const badge = document.getElementById('activeFilterBadge');
+            const resetBtn = document.getElementById('resetCategoryBtn');
+            const isCompact = cardSizeMode === 'compact';
+
+            grid.className = isCompact
+                ? 'grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5'
+                : 'grid grid-cols-1 md:grid-cols-2 gap-5';
+
+            let filtered = appState.articles.filter(art => {
+                const matchCat = activeCategory === 'Semua' || art.category.toLowerCase() === activeCategory.toLowerCase();
+                const q = currentSearchQuery.trim().toLowerCase();
+                const matchQuery = !q ||
+                    art.title.toLowerCase().includes(q) ||
+                    art.category.toLowerCase().includes(q) ||
+                    (art.body && art.body.toLowerCase().includes(q));
+                return matchCat && matchQuery;
+            });
+
+            if (activeCategory !== 'Semua' || currentSearchQuery.trim() !== '') {
+                badge.classList.remove('hidden');
+                badge.textContent = activeCategory !== 'Semua' ? `Filter: ${activeCategory}` : `Pencarian: "${currentSearchQuery}"`;
+                resetBtn.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                resetBtn.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200/80 space-y-2">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-lg">
+                            <i class="fa-regular fa-folder-open"></i>
+                        </div>
+                        <div class="font-bold text-slate-800">Belum ada konten yang tampil</div>
+                        <p class="text-xs text-slate-500">Tim Kreatif OSIS dapat menambahkan postingan baru kapan saja.</p>
+                        ${activeCategory !== 'Semua' || currentSearchQuery ? `<button onclick="setActiveCategory('Semua'); clearSearch();" class="mt-2 bg-emerald-900 text-white text-xs font-bold px-4 py-2 rounded-full">Reset Filter</button>` : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(art => {
+                const photos = getArticlePhotos(art);
+                const focusPos = getArticleImagePosition(art);
+                const totalPhotos = photos.length;
+                const currentIdx = (cardSlideIndices[art.id] !== undefined && cardSlideIndices[art.id] < totalPhotos) ? cardSlideIndices[art.id] : 0;
+                const activeMediaUrl = photos[currentIdx];
+                const videoCount = photos.filter(u => isAnyVideoMedia(u)).length;
+                const photoCount = photos.length - videoCount;
+                const socialInfo = getSocialEmbedInfo(activeMediaUrl);
+                const ytThumb = getYouTubeThumbnailUrl(activeMediaUrl);
+                const isDirectVid = isDirectVideoUrl(activeMediaUrl);
+                const commentsCount = Array.isArray(art.commentsList) ? art.commentsList.length : (art.comments || 0);
+                const likedByMe = isArticleLikedByCurrentGoogleUser(art);
+                const likeHeartClass = likedByMe ? 'fa-solid fa-heart text-rose-600' : 'fa-regular fa-heart';
+
+                const imgHeightClass = isCompact ? 'h-36 sm:h-40' : 'h-52 sm:h-60';
+                const cardPaddingClass = isCompact ? 'p-3' : 'p-4 sm:p-5';
+                const titleClass = isCompact ? 'text-xs sm:text-[13.5px] font-extrabold text-slate-900 leading-snug line-clamp-2' : 'text-[15px] sm:text-[17px] font-extrabold text-slate-900 leading-snug line-clamp-2';
+                const cleanBodyText = (art.body || 'Dokumentasi resmi kegiatan dan karya siswa MTsN 14 oleh tim kreatif SANVALAS STORY.').trim();
+                const showReadMoreHint = cleanBodyText.length > 95 || cleanBodyText.includes('\n');
+
+                let cardMediaHtml = '';
+                if (ytThumb) {
+                    cardMediaHtml = `
+                        <img id="cardImg_${art.id}" src="${ytThumb}" alt="${art.title}" style="object-position: ${focusPos};" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/25 flex items-center justify-center pointer-events-none">
+                            <div class="w-11 h-11 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play text-sm ml-0.5"></i></div>
+                        </div>
+                    `;
+                } else if (socialInfo) {
+                    cardMediaHtml = `
+                        <div id="cardImg_${art.id}" class="w-full h-full bg-gradient-to-br ${socialInfo.gradient} flex flex-col items-center justify-center text-white p-3 text-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center mb-1.5 shadow-md">
+                                <i class="${socialInfo.icon} text-xl"></i>
+                            </div>
+                            <div class="text-xs font-extrabold tracking-tight">Video ${socialInfo.platform}</div>
+                            <div class="text-[10px] text-white/80 mt-0.5">Klik untuk memutar langsung</div>
+                        </div>
+                    `;
+                } else if (isDirectVid) {
+                    cardMediaHtml = `
+                        <video id="cardImg_${art.id}" src="${activeMediaUrl}#t=0.5" muted playsinline preload="metadata" style="object-position: ${focusPos};" class="w-full h-full object-cover bg-slate-900 group-hover:scale-105 transition-transform duration-500"></video>
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center pointer-events-none">
+                            <div class="w-11 h-11 rounded-full bg-black/75 border border-white/30 text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play text-sm ml-0.5"></i></div>
+                        </div>
+                    `;
+                } else {
+                    cardMediaHtml = `
+                        <img id="cardImg_${art.id}" src="${activeMediaUrl}" alt="${art.title}" style="object-position: ${focusPos};" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/164636/ffffff?text=Sanvalas+Story'">
+                    `;
+                }
+
+                return `
+                    <article onclick="openArticleReader('${art.id}')" class="content-card bg-white rounded-2xl overflow-hidden border border-slate-200/75 shadow-sm flex flex-col cursor-pointer group relative">
+                        <div class="edit-only absolute bottom-14 right-3 z-20 flex items-center gap-1" onclick="event.stopPropagation()">
+                            <button type="button" onclick="openEditArticleModal('${art.id}')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow flex items-center gap-1">
+                                <i class="fa-solid fa-pen"></i>${isCompact ? '' : ' Edit'}
+                            </button>
+                            <button type="button" onclick="deleteArticle('${art.id}')" class="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow" title="Hapus">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+
+                        <div class="relative ${imgHeightClass} bg-slate-900 overflow-hidden">
+                            ${cardMediaHtml}
+
+                            <!-- Badge Kategori di Pojok Kiri Atas Foto -->
+                            <span class="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                                ${art.category}
+                            </span>
+
+                            ${totalPhotos > 1 ? `
+                                <!-- Indikator Jumlah Slide di Pojok Kanan Atas Foto -->
+                                <span id="cardPhotoBadge_${art.id}" class="absolute top-3 right-3 z-10 bg-black/70 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                    <i class="${videoCount > 0 ? 'fa-solid fa-photo-film' : 'fa-regular fa-images'}"></i> ${currentIdx + 1}/${totalPhotos}
+                                </span>
+                                <button type="button" onclick="stepCardPhoto('${art.id}', -1, event)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer" title="Slide Sebelumnya">
+                                    <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                </button>
+                                <button type="button" onclick="stepCardPhoto('${art.id}', 1, event)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer" title="Slide Berikutnya">
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <div id="cardDots_${art.id}" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-black/45 px-2.5 py-1 rounded-full">
+                                    ${photos.map((_, dotIdx) => `
+                                        <span class="h-1.5 rounded-full transition-all ${dotIdx === currentIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}"></span>
+                                    `).join('')}
+                                </div>
+                            ` : (videoCount > 0 ? `
+                                <span class="absolute top-3 right-3 z-10 bg-black/70 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                                    <i class="${socialInfo ? socialInfo.icon : 'fa-solid fa-video'}"></i> ${socialInfo ? socialInfo.platform : 'Video'}
+                                </span>
+                            ` : '')}
+                        </div>
+
+                        <div class="${cardPaddingClass} flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <h3 class="${titleClass} group-hover:text-emerald-900 transition">
+                                    ${art.title}
+                                </h3>
+
+                                ${isCompact ? '' : `
+                                    <div class="space-y-1">
+                                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                                            ${cleanBodyText}
+                                        </p>
+                                        ${showReadMoreHint ? `
+                                            <button type="button" onclick="event.stopPropagation(); openArticleReader('${art.id}')" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-800 hover:text-emerald-950 transition">
+                                                <span>Selengkapnya</span>
+                                                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                `}
+                            </div>
+
+                            <div class="pt-2.5 flex items-center justify-between text-xs font-semibold text-slate-500 border-t border-slate-100">
+                                <div class="flex items-center gap-3.5">
+                                    <button type="button" onclick="quickLikeArticle(event, '${art.id}')" class="flex items-center gap-1.5 ${likedByMe ? 'text-rose-600 font-extrabold' : 'hover:text-rose-600'} transition">
+                                        <i class="${likeHeartClass}"></i>
+                                        <span>${art.likes}</span>
+                                    </button>
+                                    <span class="flex items-center gap-1.5 hover:text-emerald-800 transition">
+                                        <i class="fa-regular fa-comment"></i>
+                                        <span>${commentsCount}</span>
+                                    </span>
+                                    ${isCompact ? '' : `
+                                        <button type="button" onclick="openShareArticleModal(event, '${art.id}')" class="flex items-center gap-1.5 hover:text-emerald-800 transition" title="Bagikan Postingan">
+                                            <i class="fa-solid fa-share-nodes"></i>
+                                            <span>Share</span>
+                                        </button>
+                                    `}
+                                </div>
+                                <span class="text-[11px] text-slate-400 font-medium shrink-0">${art.date}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function stepCardPhoto(articleId, delta, event) {
+            if (event) event.stopPropagation();
+            const art = appState.articles.find(a => a.id === articleId);
+            if (!art) return;
+            const photos = getArticlePhotos(art);
+            if (photos.length <= 1) return;
+
+            const current = cardSlideIndices[articleId] || 0;
+            const next = (current + delta + photos.length) % photos.length;
+            cardSlideIndices[articleId] = next;
+            renderArticles();
+        }
+
+        // ==========================================
+        // FILTER, NAVIGATION & SEARCH
+        // ==========================================
+        function setActiveNavIndicator(targetLink) {
+            const links = document.querySelectorAll('#desktopMainNav .nav-link');
+            links.forEach(l => {
+                l.className = 'nav-link hover:text-white transition py-1';
+            });
+            if (targetLink) {
+                targetLink.className = 'nav-link nav-active text-white font-semibold relative py-1 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:bg-white after:rounded-full';
+            }
+        }
+
+        function setActiveCategory(cat) {
+            activeCategory = cat;
+            renderCategoriesBar();
+            renderArticles();
+
+            if (cat === 'Dokumentasi') {
+                setActiveNavIndicator(document.getElementById('navLinkDokumentasi'));
+            } else if (cat === 'Prestasi') {
+                setActiveNavIndicator(document.getElementById('navLinkPrestasi'));
+            } else if (cat === 'Karya Siswa') {
+                setActiveNavIndicator(document.getElementById('navLinkKarya'));
+            } else if (cat === 'Semua') {
+                setActiveNavIndicator(document.getElementById('navLinkKonten'));
+            } else {
+                setActiveNavIndicator(document.getElementById('navLinkKonten'));
+            }
+        }
+
+        function filterByNav(cat, linkEl) {
+            if (linkEl) setActiveNavIndicator(linkEl);
+            setActiveCategory(cat);
+            if (linkEl && linkEl.id === 'navLinkBeranda') {
+                setActiveNavIndicator(linkEl);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                scrollToSection('konten');
+            }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function handleSearch(val) {
+            currentSearchQuery = val;
+            const dInput = document.getElementById('searchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderArticles();
+        }
+
+        function handleSearchKeydown(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                scrollToSection('konten');
+            }
         }
 
         function toggleMobileSearchBar() {
@@ -3578,353 +3890,114 @@
             }
         }
 
-        function setCardSizeMode(mode) {
-            cardSizeMode = mode;
-            const largeBtn = document.getElementById('viewSizeLargeBtn');
-            const compactBtn = document.getElementById('viewSizeCompactBtn');
-            if (largeBtn && compactBtn) {
-                if (mode === 'compact') {
-                    compactBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition bg-[#285444] text-white shadow-xs flex items-center gap-1';
-                    largeBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition text-slate-700 hover:text-slate-950 flex items-center gap-1';
-                } else {
-                    largeBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition bg-[#285444] text-white shadow-xs flex items-center gap-1';
-                    compactBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full transition text-slate-700 hover:text-slate-950 flex items-center gap-1';
-                }
-            }
+        function clearSearch() {
+            currentSearchQuery = '';
+            const dInput = document.getElementById('searchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (dInput) dInput.value = '';
+            if (mInput) mInput.value = '';
             renderArticles();
         }
 
-        // ==========================================
-        // RENDER ARTICLES GRID (CLEAN COVER THUMBNAIL)
-        // ==========================================
-        function renderArticles() {
-            const grid = document.getElementById('articlesGrid');
-            const isCompact = cardSizeMode === 'compact';
-
-            grid.className = isCompact
-                ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5'
-                : 'grid grid-cols-1 md:grid-cols-2 gap-5';
-
-            const filtered = appState.articles.filter(art => {
-                const matchCat = activeCategory === 'Semua' || art.category.toLowerCase() === activeCategory.toLowerCase();
-                const q = currentSearchQuery.toLowerCase();
-                const matchSearch = !q ||
-                    art.title.toLowerCase().includes(q) ||
-                    art.category.toLowerCase().includes(q) ||
-                    (art.body && art.body.toLowerCase().includes(q));
-                return matchCat && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200/80 space-y-2">
-                        <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center mx-auto text-lg">
-                            <i class="fa-regular fa-newspaper"></i>
-                        </div>
-                        <h3 class="font-bold text-slate-900">Belum ada konten yang dipublikasikan</h3>
-                        <p class="text-xs text-slate-500">Tim Kreatif OSIS MTsN 14 dapat menambahkan postingan baru atau cek kategori lainnya.</p>
-                        <button onclick="setActiveCategory('Semua'); document.getElementById('searchInput').value=''; handleSearch('');" class="mt-2 bg-emerald-900 text-white text-xs font-bold px-4 py-2 rounded-full">Tampilkan Semua</button>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(art => {
-                const photos = getArticlePhotos(art);
-                const imgPos = getArticleImagePosition(art);
-                const totalSlides = photos.length;
-                if (typeof cardSlideIndices[art.id] !== 'number' || cardSlideIndices[art.id] >= totalSlides) {
-                    cardSlideIndices[art.id] = 0;
-                }
-                const currentSlide = cardSlideIndices[art.id];
-                const currentMediaUrl = photos[currentSlide];
-
-                const ytThumb = getYouTubeThumbnailUrl(currentMediaUrl);
-                const socialInfo = getSocialEmbedInfo(currentMediaUrl);
-                const isDirectVid = isDirectVideoUrl(currentMediaUrl);
-                const isAnyVid = isDirectVid || Boolean(socialInfo);
-
-                const imgHeightClass = isCompact ? 'h-32 sm:h-36' : 'h-56 sm:h-60';
-                const bodyPaddingClass = isCompact ? 'p-3 space-y-2' : 'p-4 sm:p-5 space-y-3';
-                const titleClass = isCompact
-                    ? 'font-extrabold text-xs sm:text-[13px] text-slate-900 leading-snug line-clamp-2 group-hover:text-emerald-900 transition'
-                    : 'font-extrabold text-[15px] sm:text-base text-slate-900 leading-snug line-clamp-2 group-hover:text-emerald-900 transition';
-                const badgeClass = isCompact
-                    ? 'absolute top-2.5 left-2.5 z-10 bg-[#eaede6]/95 backdrop-blur-xs text-slate-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm'
-                    : 'absolute top-3.5 left-3.5 z-10 bg-[#eaede6]/95 backdrop-blur-xs text-slate-900 text-xs font-bold px-3.5 py-1 rounded-full shadow-sm';
-                const isLikedByMe = isArticleLikedByCurrentGoogleUser(art);
-
-                let coverMediaHtml = '';
-                if (ytThumb) {
-                    coverMediaHtml = `
-                        <img
-                            id="cardImg_${art.id}"
-                            src="${ytThumb}"
-                            alt="${art.title}"
-                            style="object-position: ${imgPos};"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        >
-                        <div class="absolute inset-0 bg-black/25 flex items-center justify-center pointer-events-none">
-                            <div class="w-12 h-12 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-lg">
-                                <i class="fa-brands fa-youtube text-xl"></i>
-                            </div>
-                        </div>
-                    `;
-                } else if (socialInfo) {
-                    coverMediaHtml = `
-                        <div class="w-full h-full bg-gradient-to-br ${socialInfo.gradient} flex flex-col items-center justify-center text-white p-4 text-center relative overflow-hidden">
-                            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center shadow-lg mb-2">
-                                <i class="${socialInfo.icon} text-2xl"></i>
-                            </div>
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-black/30 px-2.5 py-0.5 rounded-full">Video ${socialInfo.platform}</span>
-                            <span class="text-[10px] text-white/80 mt-1 line-clamp-1 max-w-[85%]">Ketuk untuk memutar video</span>
-                        </div>
-                    `;
-                } else if (isDirectVid) {
-                    coverMediaHtml = `
-                        <video
-                            id="cardImg_${art.id}"
-                            src="${currentMediaUrl}#t=0.5"
-                            muted
-                            playsinline
-                            preload="metadata"
-                            style="object-position: ${imgPos};"
-                            class="w-full h-full object-cover bg-slate-900 group-hover:scale-105 transition-transform duration-500"
-                        ></video>
-                        <div class="absolute inset-0 bg-black/25 flex items-center justify-center pointer-events-none">
-                            <div class="w-11 h-11 rounded-full bg-black/75 border border-white/30 text-white flex items-center justify-center shadow-lg">
-                                <i class="fa-solid fa-play text-sm ml-0.5"></i>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    coverMediaHtml = `
-                        <img
-                            id="cardImg_${art.id}"
-                            src="${currentMediaUrl}"
-                            alt="${art.title}"
-                            style="object-position: ${imgPos};"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onerror="this.src='https://placehold.co/800x500/164636/ffffff?text=Sanvalas+Story'"
-                        >
-                    `;
-                }
-
-                return `
-                    <article onclick="openArticleReader('${art.id}', cardSlideIndices['${art.id}'] || 0)" class="content-card bg-white rounded-2xl overflow-hidden border border-slate-200/75 shadow-xs flex flex-col cursor-pointer group">
-                        <div class="relative ${imgHeightClass} overflow-hidden bg-slate-200 select-none">
-                            ${coverMediaHtml}
-
-                            <span class="${badgeClass}">
-                                ${art.category}
-                            </span>
-
-                            ${isAnyVid ? `
-                                <span class="absolute bottom-2.5 left-2.5 z-20 ${socialInfo ? socialInfo.badgeBg : 'bg-amber-400 text-slate-950'} text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow flex items-center gap-1">
-                                    <i class="${socialInfo ? socialInfo.icon : 'fa-solid fa-video'} text-[9px]"></i> ${socialInfo ? socialInfo.platform : 'VIDEO'}
-                                </span>
-                            ` : ''}
-
-                            ${totalSlides > 1 ? `
-                                <span id="cardCounter_${art.id}" class="absolute top-2.5 right-2.5 z-20 bg-black/65 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                    <i class="fa-regular fa-images mr-0.5"></i> ${currentSlide + 1}/${totalSlides}
-                                </span>
-
-                                <button
-                                    type="button"
-                                    onclick="stepCardSlide(event, '${art.id}', -1)"
-                                    class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition shadow"
-                                    title="Slide Sebelumnya"
-                                >
-                                    <i class="fa-solid fa-chevron-left text-[10px]"></i>
-                                </button>
-                                <button
-                                    type="button"
-                                    onclick="stepCardSlide(event, '${art.id}', 1)"
-                                    class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition shadow"
-                                    title="Slide Berikutnya"
-                                >
-                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                                </button>
-
-                                <div id="cardDots_${art.id}" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 bg-black/45 backdrop-blur-xs px-2 py-1 rounded-full">
-                                    ${photos.map((_, idx) => `
-                                        <span class="w-1.5 h-1.5 rounded-full transition-all ${idx === currentSlide ? 'bg-white w-3' : 'bg-white/50'}"></span>
-                                    `).join('')}
-                                </div>
-                            ` : ''}
-
-                            <div class="edit-only absolute bottom-2.5 right-2.5 z-20 flex items-center gap-1.5" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openEditArticleModal('${art.id}')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow flex items-center gap-1">
-                                    <i class="fa-solid fa-pen"></i> ${isCompact ? '' : 'Edit'}
-                                </button>
-                                <button type="button" onclick="deleteArticle('${art.id}')" class="bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-2 py-1 rounded-lg shadow" title="Hapus">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="${bodyPaddingClass} flex-1 flex flex-col justify-between">
-                            <h3 class="${titleClass}">
-                                ${art.title}
-                            </h3>
-
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] sm:text-xs text-slate-500">
-                                <div class="flex items-center gap-2 sm:gap-3">
-                                    <button type="button" onclick="quickLikeArticle(event, '${art.id}')" class="flex items-center gap-1 transition ${isLikedByMe ? 'text-rose-600 font-bold' : 'hover:text-rose-600'}">
-                                        <i class="${isLikedByMe ? 'fa-solid' : 'fa-regular'} fa-heart ${isLikedByMe ? 'text-rose-500' : ''}"></i>
-                                        <span>${art.likes || 0}</span>
-                                    </button>
-                                    <span class="flex items-center gap-1">
-                                        <i class="fa-regular fa-comment"></i>
-                                        <span>${(art.commentsList && art.commentsList.length) || 0}</span>
-                                    </span>
-                                    <button type="button" onclick="openShareArticleModal(event, '${art.id}')" class="flex items-center gap-1 hover:text-emerald-800 transition" title="Bagikan Postingan">
-                                        <i class="fa-solid fa-share-nodes"></i>
-                                        ${isCompact ? '' : '<span class="hidden sm:inline">Share</span>'}
-                                    </button>
-                                </div>
-                                <span class="text-slate-400 font-medium truncate max-w-[90px]">${art.date}</span>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function stepCardSlide(event, articleId, delta) {
-            event.stopPropagation();
-            const art = appState.articles.find(a => a.id === articleId);
-            if (!art) return;
-            const photos = getArticlePhotos(art);
-            if (photos.length <= 1) return;
-
-            const current = cardSlideIndices[articleId] || 0;
-            const nextIdx = (current + delta + photos.length) % photos.length;
-            cardSlideIndices[articleId] = nextIdx;
-            renderArticles();
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
         }
 
         // ==========================================
-        // ARTICLE READER, FULLSCREEN POPUP, SINGLE-CLICK LIGHTBOX & LIKES/COMMENTS
+        // ARTICLE READER MODAL + PHOTO ZOOM LIGHTBOX
         // ==========================================
-        function syncDynamicHeadMetaForPost(art) {
-            if (!art) return;
-            const postTitle = `${art.title} - SANVALAS STORY MTsN 14`;
-            const postDesc = (art.body || art.title).replace(/\s+/g, ' ').trim().slice(0, 155);
-            const baseUrl = window.location.href.split('#')[0].split('?')[0];
-            const postUrl = `${baseUrl}?post=${encodeURIComponent(art.id)}`;
-            const postImg = (art.image && art.image.startsWith('http'))
-                ? art.image
-                : `${window.location.origin}/api/og-image?post=${encodeURIComponent(art.id)}`;
-
-            document.title = postTitle;
-            const setMeta = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.setAttribute('content', val);
-            };
-            setMeta('ogUrlMeta', postUrl);
-            setMeta('ogTitleMeta', postTitle);
-            setMeta('ogDescMeta', postDesc);
-            setMeta('ogImageMeta', postImg);
-            setMeta('twTitleMeta', postTitle);
-            setMeta('twDescMeta', postDesc);
-            setMeta('twImageMeta', postImg);
-        }
-
-        function openArticleReader(id, initialSlideIdx = 0) {
+        function openArticleReader(id) {
             const art = appState.articles.find(a => a.id === id);
             if (!art) return;
             activeReadingArticleId = id;
-            activeReaderSlideIdx = typeof initialSlideIdx === 'number' ? initialSlideIdx : 0;
-            setReaderFullscreenState(false);
+            activeReaderSlideIdx = 0;
 
-            // Sinkronkan <title> & meta tag saat postingan dibuka
-            syncDynamicHeadMetaForPost(art);
+            isReaderFullscreen = false;
+            applyReaderFullscreenLayout(false);
 
             document.getElementById('readerCategory').textContent = art.category;
-            document.getElementById('readerDate').innerHTML = `<i class="fa-regular fa-calendar"></i> ${art.date}`;
+            document.getElementById('readerDate').textContent = art.date;
             document.getElementById('readerTitle').textContent = art.title;
-            document.getElementById('readerBody').textContent = art.body || art.title;
+            document.getElementById('readerBody').textContent = art.body || 'Dokumentasi resmi kegiatan dan karya siswa MTsN 14 oleh tim kreatif SANVALAS STORY.';
 
-            renderReaderGallerySlide(art);
             updateReaderLikeButtonUI(art);
+            renderReaderGallery(art);
             renderCommentGoogleBanner();
             renderReaderComments(art);
+
+            const modalEl = document.getElementById('articleReaderModal');
+            const containerEl = document.getElementById('readerModalContainer');
             openModal('articleReaderModal');
+
+            if (modalEl) modalEl.scrollTop = 0;
+            if (containerEl) containerEl.scrollTop = 0;
         }
 
-        function setReaderFullscreenState(fullscreen) {
-            isReaderFullscreen = fullscreen;
+        function toggleReaderFullscreen(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            isReaderFullscreen = !isReaderFullscreen;
+            applyReaderFullscreenLayout(isReaderFullscreen);
+        }
+
+        function applyReaderFullscreenLayout(full) {
             const modalOverlay = document.getElementById('articleReaderModal');
             const container = document.getElementById('readerModalContainer');
             const stage = document.getElementById('readerMediaStage');
-            const bodyWrap = document.getElementById('readerContentBodyWrap');
             const icon = document.getElementById('readerFullscreenIcon');
             const label = document.getElementById('readerFullscreenLabel');
-
             if (!modalOverlay || !container || !stage) return;
 
-            if (fullscreen) {
+            if (full) {
                 modalOverlay.classList.remove('p-2.5', 'sm:p-5');
                 modalOverlay.classList.add('p-0');
-                container.classList.remove('max-w-4xl', 'max-h-[92vh]', 'rounded-2xl', 'sm:rounded-3xl');
-                container.classList.add('max-w-none', 'w-screen', 'h-screen', 'max-h-screen', 'rounded-none', 'border-0');
+                container.classList.remove('rounded-2xl', 'sm:rounded-3xl', 'max-w-4xl', 'max-h-[92vh]', 'border', 'border-slate-200/80');
+                container.classList.add('rounded-none', 'max-w-full', 'w-screen', 'h-screen', 'max-h-screen', 'border-0');
                 stage.classList.remove('h-72', 'sm:h-[480px]');
-                stage.classList.add('flex-1', 'min-h-[65vh]');
-                if (bodyWrap) bodyWrap.classList.add('hidden');
+                stage.classList.add('h-[74vh]', 'sm:h-[82vh]');
                 if (icon) icon.className = 'fa-solid fa-compress text-xs sm:text-sm';
                 if (label) label.textContent = 'Perkecil';
             } else {
-                modalOverlay.classList.add('p-2.5', 'sm:p-5');
                 modalOverlay.classList.remove('p-0');
-                container.classList.add('max-w-4xl', 'max-h-[92vh]', 'rounded-2xl', 'sm:rounded-3xl');
-                container.classList.remove('max-w-none', 'w-screen', 'h-screen', 'max-h-screen', 'rounded-none', 'border-0');
+                modalOverlay.classList.add('p-2.5', 'sm:p-5');
+                container.classList.remove('rounded-none', 'max-w-full', 'w-screen', 'h-screen', 'max-h-screen', 'border-0');
+                container.classList.add('rounded-2xl', 'sm:rounded-3xl', 'max-w-4xl', 'max-h-[92vh]', 'border', 'border-slate-200/80');
+                stage.classList.remove('h-[74vh]', 'sm:h-[82vh]');
                 stage.classList.add('h-72', 'sm:h-[480px]');
-                stage.classList.remove('flex-1', 'min-h-[65vh]');
-                if (bodyWrap) bodyWrap.classList.remove('hidden');
                 if (icon) icon.className = 'fa-solid fa-expand text-xs sm:text-sm';
                 if (label) label.textContent = 'Perbesar';
             }
         }
 
-        function toggleReaderFullscreen(event) {
-            if (event) event.stopPropagation();
-            setReaderFullscreenState(!isReaderFullscreen);
-        }
-
         // ==========================================
-        // SINGLE-CLICK PHOTO ZOOM LIGHTBOX
+        // FULL-SCREEN PHOTO ZOOM LIGHTBOX (1x CLICK ON PHOTO)
         // ==========================================
-        function openPhotoLightbox(photoUrl) {
-            const art = appState.articles.find(a => a.id === activeReadingArticleId);
-            if (!art) return;
-            const photosOnly = getArticlePhotos(art).filter(u => !isAnyVideoMedia(u));
-            if (photosOnly.length === 0) return;
-
-            activeLightboxPhotos = photosOnly;
-            const foundIdx = photosOnly.indexOf(photoUrl);
-            activeLightboxIndex = foundIdx >= 0 ? foundIdx : 0;
+        function openPhotoLightbox(photoUrls, startIndex = 0) {
+            if (!Array.isArray(photoUrls) || photoUrls.length === 0) return;
+            activeLightboxPhotos = photoUrls;
+            activeLightboxIndex = Math.max(0, Math.min(startIndex, photoUrls.length - 1));
             isLightboxZoomed = false;
+            renderPhotoLightboxView();
 
-            renderPhotoLightboxSlide();
-            const modal = document.getElementById('photoLightboxModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+            const lb = document.getElementById('photoLightboxModal');
+            if (lb) {
+                lb.classList.remove('hidden');
+                lb.classList.add('flex');
             }
         }
 
         function closePhotoLightbox() {
-            const modal = document.getElementById('photoLightboxModal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            const lb = document.getElementById('photoLightboxModal');
+            if (lb) {
+                lb.classList.add('hidden');
+                lb.classList.remove('flex');
             }
             isLightboxZoomed = false;
         }
 
-        function renderPhotoLightboxSlide() {
+        function renderPhotoLightboxView() {
             const img = document.getElementById('lightboxImg');
             const counter = document.getElementById('lightboxCounter');
             const prevBtn = document.getElementById('lightboxPrevBtn');
@@ -3932,60 +4005,151 @@
             const zoomIcon = document.getElementById('lightboxZoomIcon');
             if (!img) return;
 
-            const total = activeLightboxPhotos.length;
-            img.src = activeLightboxPhotos[activeLightboxIndex] || '';
-            isLightboxZoomed = false;
-            img.style.transform = 'scale(1)';
-            img.classList.remove('cursor-zoom-out');
-            img.classList.add('cursor-zoom-in');
-            if (zoomIcon) zoomIcon.className = 'fa-solid fa-magnifying-glass-plus text-sm';
+            const currentUrl = activeLightboxPhotos[activeLightboxIndex] || '';
+            img.src = currentUrl;
+            img.style.transform = isLightboxZoomed ? 'scale(1.85)' : 'scale(1)';
+            img.style.cursor = isLightboxZoomed ? 'zoom-out' : 'zoom-in';
 
-            if (counter) counter.textContent = `${activeLightboxIndex + 1} / ${total}`;
-            if (prevBtn && nextBtn) {
-                if (total > 1) {
-                    prevBtn.classList.remove('hidden');
-                    prevBtn.classList.add('flex');
-                    nextBtn.classList.remove('hidden');
-                    nextBtn.classList.add('flex');
-                } else {
-                    prevBtn.classList.add('hidden');
-                    prevBtn.classList.remove('flex');
-                    nextBtn.classList.add('hidden');
-                    nextBtn.classList.remove('flex');
-                }
+            if (zoomIcon) {
+                zoomIcon.className = isLightboxZoomed
+                    ? 'fa-solid fa-magnifying-glass-minus text-sm'
+                    : 'fa-solid fa-magnifying-glass-plus text-sm';
+            }
+
+            if (counter) {
+                counter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxPhotos.length}`;
+            }
+
+            const hasMultiple = activeLightboxPhotos.length > 1;
+            if (prevBtn) {
+                prevBtn.classList.toggle('hidden', !hasMultiple);
+                prevBtn.classList.toggle('flex', hasMultiple);
+            }
+            if (nextBtn) {
+                nextBtn.classList.toggle('hidden', !hasMultiple);
+                nextBtn.classList.toggle('flex', hasMultiple);
             }
         }
 
         function togglePhotoLightboxZoom(event) {
             if (event) event.stopPropagation();
-            const img = document.getElementById('lightboxImg');
-            const zoomIcon = document.getElementById('lightboxZoomIcon');
-            if (!img) return;
-
             isLightboxZoomed = !isLightboxZoomed;
-            if (isLightboxZoomed) {
-                img.style.transform = 'scale(1.85)';
-                img.classList.remove('cursor-zoom-in');
-                img.classList.add('cursor-zoom-out');
-                if (zoomIcon) zoomIcon.className = 'fa-solid fa-magnifying-glass-minus text-sm';
-            } else {
-                img.style.transform = 'scale(1)';
-                img.classList.remove('cursor-zoom-out');
-                img.classList.add('cursor-zoom-in');
-                if (zoomIcon) zoomIcon.className = 'fa-solid fa-magnifying-glass-plus text-sm';
-            }
+            renderPhotoLightboxView();
         }
 
         function stepPhotoLightbox(delta, event) {
             if (event) event.stopPropagation();
             if (activeLightboxPhotos.length <= 1) return;
+            isLightboxZoomed = false;
             activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxPhotos.length) % activeLightboxPhotos.length;
-            renderPhotoLightboxSlide();
+            renderPhotoLightboxView();
         }
 
-        function renderReaderGallerySlide(art) {
+        // ==========================================
+        // RINGKASAN LIKED BY ALA INSTAGRAM + POPUP DETAIL PENYUKA
+        // ==========================================
+        function renderReaderLikedBySummary(art) {
+            const box = document.getElementById('readerLikedByBox');
+            const avatarsContainer = document.getElementById('readerLikedByAvatars');
+            if (!box || !avatarsContainer) return;
+
+            const users = Array.isArray(art.likedByUsers) ? art.likedByUsers : [];
+            const totalLikes = Math.max(art.likes || 0, users.length);
+
+            if (totalLikes === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+
+            if (users.length === 0) {
+                avatarsContainer.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[10px] shrink-0">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <span class="text-xs text-slate-700 truncate">Disukai oleh <strong>${totalLikes} orang</strong></span>
+                `;
+                return;
+            }
+
+            const previewUsers = users.slice(-3).reverse();
+            const stackedAvatarsHtml = previewUsers.map((u, idx) => {
+                const fallbackAvatar = `https://placehold.co/60x60/164636/ffffff?text=${encodeURIComponent((u.name || 'S').charAt(0))}`;
+                return `<img src="${u.avatar || fallbackAvatar}" alt="${u.name}" class="w-6 h-6 rounded-full object-cover border-2 border-white shadow-2xs ${idx > 0 ? '-ml-2' : ''}">`;
+            }).join('');
+
+            const latestName = previewUsers[0].name || 'Pengguna Google';
+            const remainingCount = totalLikes - 1;
+            const summaryText = remainingCount > 0
+                ? `Disukai oleh <strong class="text-slate-900">${latestName}</strong> dan <strong class="text-slate-900">${remainingCount} lainnya</strong>`
+                : `Disukai oleh <strong class="text-slate-900">${latestName}</strong>`;
+
+            avatarsContainer.innerHTML = `
+                <div class="flex items-center shrink-0">${stackedAvatarsHtml}</div>
+                <span class="text-[11px] sm:text-xs text-slate-600 truncate">${summaryText}</span>
+            `;
+        }
+
+        function openLikedUsersModal() {
+            if (!activeReadingArticleId) return;
+            const art = appState.articles.find(a => a.id === activeReadingArticleId);
+            if (!art) return;
+
+            const users = Array.isArray(art.likedByUsers) ? [...art.likedByUsers].reverse() : [];
+            const totalLikes = Math.max(art.likes || 0, users.length);
+            document.getElementById('likedUsersModalCount').textContent = totalLikes;
+
+            const listEl = document.getElementById('likedUsersModalList');
+            if (users.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 text-xs text-slate-500 space-y-1">
+                        <div class="text-rose-500 text-lg"><i class="fa-solid fa-heart"></i></div>
+                        <p>Disukai oleh <strong>${totalLikes} pengunjung</strong>.</p>
+                        <p class="text-[11px] text-slate-400">Nama dan foto profil muncul bagi pengguna yang login Google.</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = users.map(u => {
+                    const fallbackAvatar = `https://placehold.co/80x80/164636/ffffff?text=${encodeURIComponent((u.name || 'S').charAt(0))}`;
+                    return `
+                        <div class="flex items-center justify-between gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="${u.avatar || fallbackAvatar}" alt="${u.name}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-extrabold text-slate-900 truncate">${u.name}</div>
+                                    <div class="text-[10px] text-slate-400 truncate">Akun Google Terverifikasi</div>
+                                </div>
+                            </div>
+                            <span class="w-6 h-6 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-[10px] shrink-0">
+                                <i class="fa-solid fa-heart"></i>
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            openModal('likedUsersModal');
+        }
+
+        function updateReaderLikeButtonUI(art) {
+            const btn = document.getElementById('readerLikeBtn');
+            const likedByMe = isArticleLikedByCurrentGoogleUser(art);
+            if (btn) {
+                if (likedByMe) {
+                    btn.className = 'flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full transition shadow-sm';
+                    btn.innerHTML = `<i class="fa-solid fa-heart"></i> <span id="readerLikesCount">${art.likes}</span> Disukai`;
+                } else {
+                    btn.className = 'flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full transition';
+                    btn.innerHTML = `<i class="fa-regular fa-heart"></i> <span id="readerLikesCount">${art.likes}</span> Suka`;
+                }
+            }
+            renderReaderLikedBySummary(art);
+        }
+
+        function renderReaderGallery(art) {
             const photos = getArticlePhotos(art);
-            const imgPos = getArticleImagePosition(art);
+            const focusPos = getArticleImagePosition(art);
             const total = photos.length;
             if (activeReaderSlideIdx >= total) activeReaderSlideIdx = 0;
 
@@ -3996,171 +4160,177 @@
             const stage = document.getElementById('readerMediaStage');
             const imgEl = document.getElementById('readerImg');
             const ambientEl = document.getElementById('readerAmbientBg');
-            const gradientMask = document.getElementById('readerGradientMask');
-            const vidEl = document.getElementById('readerVideo');
-            const iframeEl = document.getElementById('readerIframe');
-            const externalLinkEl = document.getElementById('readerOpenExternalLink');
+            const gradMask = document.getElementById('readerGradientMask');
             const bottomOverlay = document.getElementById('readerBottomOverlay');
+            const videoEl = document.getElementById('readerVideo');
+            const iframeEl = document.getElementById('readerIframe');
+            const extLinkEl = document.getElementById('readerOpenExternalLink');
+            const counter = document.getElementById('readerPhotoCounter');
             const prevBtn = document.getElementById('readerPrevBtn');
             const nextBtn = document.getElementById('readerNextBtn');
-            const counter = document.getElementById('readerPhotoCounter');
             const dotsBox = document.getElementById('readerDotsContainer');
             const thumbStrip = document.getElementById('readerThumbStrip');
 
-            if (vidEl) {
-                vidEl.pause();
-                vidEl.removeAttribute('src');
-                vidEl.classList.add('hidden');
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+                videoEl.load();
             }
             if (iframeEl) {
-                iframeEl.src = 'about:blank';
-                iframeEl.classList.add('hidden');
+                iframeEl.src = '';
             }
-            if (externalLinkEl) {
-                externalLinkEl.classList.add('hidden');
-                externalLinkEl.classList.remove('inline-flex');
+            if (extLinkEl) {
+                extLinkEl.classList.add('hidden');
+                extLinkEl.classList.remove('inline-flex');
             }
 
             if (socialInfo && socialInfo.embedUrl) {
                 if (imgEl) imgEl.classList.add('hidden');
                 if (ambientEl) ambientEl.classList.add('hidden');
-                if (gradientMask) gradientMask.classList.add('hidden');
+                if (gradMask) gradMask.classList.add('hidden');
                 if (bottomOverlay) bottomOverlay.classList.add('hidden');
-
-                if (!isReaderFullscreen && stage) {
-                    stage.className = socialInfo.isTall
-                        ? 'relative bg-white h-[480px] sm:h-[580px] shrink-0 overflow-hidden select-none group transition-all duration-300'
-                        : 'relative bg-black h-72 sm:h-[440px] shrink-0 overflow-hidden select-none group transition-all duration-300';
-                }
+                if (videoEl) videoEl.classList.add('hidden');
 
                 if (iframeEl) {
-                    iframeEl.classList.remove('hidden');
                     iframeEl.src = socialInfo.embedUrl;
+                    iframeEl.classList.remove('hidden');
                 }
-                if (externalLinkEl) {
-                    externalLinkEl.href = currentUrl;
-                    externalLinkEl.classList.remove('hidden');
-                    externalLinkEl.classList.add('inline-flex');
+                if (extLinkEl) {
+                    extLinkEl.href = currentUrl;
+                    extLinkEl.classList.remove('hidden');
+                    extLinkEl.classList.add('inline-flex');
                 }
             } else if (socialInfo && socialInfo.externalOnly) {
-                if (!isReaderFullscreen && stage) {
-                    stage.className = 'relative bg-slate-950 h-72 sm:h-[420px] shrink-0 overflow-hidden select-none group transition-all duration-300';
-                }
-                if (imgEl) {
-                    imgEl.classList.remove('hidden');
-                    imgEl.onclick = null;
-                    imgEl.src = 'https://placehold.co/900x600/0f172a/ffffff?text=Video+TikTok+MTsN+14';
-                }
-                if (externalLinkEl) {
-                    externalLinkEl.href = currentUrl;
-                    externalLinkEl.classList.remove('hidden');
-                    externalLinkEl.classList.add('inline-flex');
+                if (imgEl) imgEl.classList.add('hidden');
+                if (ambientEl) ambientEl.classList.add('hidden');
+                if (gradMask) gradMask.classList.add('hidden');
+                if (bottomOverlay) bottomOverlay.classList.add('hidden');
+                if (videoEl) videoEl.classList.add('hidden');
+                if (iframeEl) iframeEl.classList.add('hidden');
+                if (extLinkEl) {
+                    extLinkEl.href = currentUrl;
+                    extLinkEl.classList.remove('hidden');
+                    extLinkEl.classList.add('inline-flex');
                 }
             } else if (isDirectVid) {
                 if (imgEl) imgEl.classList.add('hidden');
                 if (ambientEl) ambientEl.classList.add('hidden');
-                if (gradientMask) gradientMask.classList.add('hidden');
+                if (gradMask) gradMask.classList.add('hidden');
                 if (bottomOverlay) bottomOverlay.classList.add('hidden');
-                if (!isReaderFullscreen && stage) {
-                    stage.className = 'relative bg-black h-72 sm:h-[460px] shrink-0 overflow-hidden select-none group transition-all duration-300';
-                }
-                if (vidEl) {
-                    vidEl.classList.remove('hidden');
-                    vidEl.src = currentUrl;
-                    vidEl.load();
+                if (iframeEl) iframeEl.classList.add('hidden');
+                if (videoEl) {
+                    videoEl.src = currentUrl;
+                    videoEl.classList.remove('hidden');
                 }
             } else {
-                // FOTO: Klik 1x langsung membuka Full-Screen Photo Zoom Lightbox
-                if (!isReaderFullscreen && stage) {
-                    stage.className = 'relative bg-slate-950 h-72 sm:h-[480px] shrink-0 overflow-hidden select-none group transition-all duration-300';
-                }
-                if (ambientEl) {
-                    ambientEl.classList.remove('hidden');
-                    ambientEl.src = currentUrl;
-                }
-                if (gradientMask) gradientMask.classList.remove('hidden');
+                if (videoEl) videoEl.classList.add('hidden');
+                if (iframeEl) iframeEl.classList.add('hidden');
+                if (gradMask) gradMask.classList.remove('hidden');
                 if (bottomOverlay) bottomOverlay.classList.remove('hidden');
+                if (ambientEl) {
+                    ambientEl.src = currentUrl;
+                    ambientEl.classList.remove('hidden');
+                }
                 if (imgEl) {
                     imgEl.classList.remove('hidden');
-                    imgEl.style.objectPosition = imgPos;
+                    imgEl.style.objectPosition = focusPos;
+                    imgEl.classList.remove('slide-fade-anim');
+                    void imgEl.offsetWidth;
+                    imgEl.classList.add('slide-fade-anim');
                     imgEl.src = currentUrl;
+
+                    const purePhotos = photos.filter(u => !isAnyVideoMedia(u));
+                    const photoIdx = Math.max(0, purePhotos.indexOf(currentUrl));
                     imgEl.onclick = (e) => {
                         e.stopPropagation();
-                        openPhotoLightbox(currentUrl);
+                        openPhotoLightbox(purePhotos.length > 0 ? purePhotos : [currentUrl], photoIdx);
                     };
                 }
             }
 
             if (total > 1) {
+                counter.classList.remove('hidden');
+                counter.innerHTML = `<i class="${socialInfo || isDirectVid ? 'fa-solid fa-video' : 'fa-regular fa-image'} mr-1"></i> Slide ${activeReaderSlideIdx + 1} / ${total}`;
+
                 prevBtn.classList.remove('hidden');
                 prevBtn.classList.add('flex');
                 nextBtn.classList.remove('hidden');
                 nextBtn.classList.add('flex');
-                counter.classList.remove('hidden');
-                counter.textContent = `${activeReaderSlideIdx + 1} / ${total}`;
 
-                dotsBox.innerHTML = photos.map((_, idx) => `
-                    <button
-                        type="button"
-                        onclick="goToReaderSlide(${idx}, event)"
-                        class="h-2 rounded-full transition-all cursor-pointer ${idx === activeReaderSlideIdx ? 'bg-white w-5' : 'bg-white/50 hover:bg-white/80 w-2'}"
-                        title="Slide ${idx + 1}"
-                    ></button>
+                dotsBox.classList.remove('hidden');
+                dotsBox.innerHTML = photos.map((_, i) => `
+                    <button type="button" onclick="goToReaderSlide(${i}, event)" class="w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${i === activeReaderSlideIdx ? 'bg-white scale-125' : 'bg-white/45 hover:bg-white/80'}"></button>
                 `).join('');
 
                 thumbStrip.classList.remove('hidden');
-                thumbStrip.innerHTML = photos.map((url, idx) => {
+                thumbStrip.innerHTML = photos.map((url, i) => {
                     const ytT = getYouTubeThumbnailUrl(url);
-                    const sInf = getSocialEmbedInfo(url);
-                    const dVid = isDirectVideoUrl(url);
-                    const isActiveThumb = idx === activeReaderSlideIdx;
-                    let thumbInner = `<img src="${url}" style="object-position: ${imgPos};" class="w-full h-full object-cover" alt="Slide ${idx + 1}">`;
+                    const sI = getSocialEmbedInfo(url);
+                    const dV = isDirectVideoUrl(url);
+                    const activeRing = i === activeReaderSlideIdx
+                        ? 'ring-2 ring-amber-400 scale-105 opacity-100'
+                        : 'opacity-65 hover:opacity-100 border border-slate-700';
+
                     if (ytT) {
-                        thumbInner = `<img src="${ytT}" style="object-position: ${imgPos};" class="w-full h-full object-cover" alt="YouTube ${idx + 1}"><span class="absolute inset-0 bg-black/35 flex items-center justify-center text-white text-xs"><i class="fa-brands fa-youtube"></i></span>`;
-                    } else if (sInf) {
-                        thumbInner = `<div class="w-full h-full bg-slate-800 flex items-center justify-center text-white text-xs"><i class="${sInf.icon}"></i></div>`;
-                    } else if (dVid) {
-                        thumbInner = `<video src="${url}#t=0.5" muted playsinline style="object-position: ${imgPos};" class="w-full h-full object-cover bg-black"></video><span class="absolute inset-0 bg-black/35 flex items-center justify-center text-white text-xs"><i class="fa-solid fa-play"></i></span>`;
+                        return `
+                            <button type="button" onclick="goToReaderSlide(${i}, event)" class="relative w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden shrink-0 transition cursor-pointer bg-black ${activeRing}">
+                                <img src="${ytT}" class="w-full h-full object-cover">
+                                <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-xs"><i class="fa-brands fa-youtube text-red-500"></i></span>
+                            </button>
+                        `;
+                    }
+                    if (sI) {
+                        return `
+                            <button type="button" onclick="goToReaderSlide(${i}, event)" class="relative w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden shrink-0 transition cursor-pointer bg-slate-800 text-white flex flex-col items-center justify-center ${activeRing}">
+                                <i class="${sI.icon} text-sm mb-0.5"></i>
+                                <span class="text-[9px] font-bold">${sI.platform}</span>
+                            </button>
+                        `;
+                    }
+                    if (dV) {
+                        return `
+                            <button type="button" onclick="goToReaderSlide(${i}, event)" class="relative w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden shrink-0 transition cursor-pointer bg-black ${activeRing}">
+                                <video src="${url}#t=0.5" muted playsinline class="w-full h-full object-cover"></video>
+                                <span class="absolute inset-0 bg-black/35 flex items-center justify-center text-white text-xs"><i class="fa-solid fa-play"></i></span>
+                            </button>
+                        `;
                     }
                     return `
-                        <button
-                            type="button"
-                            onclick="goToReaderSlide(${idx}, event)"
-                            class="relative w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden shrink-0 border-2 transition cursor-pointer ${isActiveThumb ? 'border-amber-400 scale-105 shadow-lg opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}"
-                        >
-                            ${thumbInner}
+                        <button type="button" onclick="goToReaderSlide(${i}, event)" class="relative w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden shrink-0 transition cursor-pointer bg-slate-800 ${activeRing}">
+                            <img src="${url}" style="object-position: ${focusPos};" class="w-full h-full object-cover">
                         </button>
                     `;
                 }).join('');
             } else {
+                counter.classList.add('hidden');
                 prevBtn.classList.add('hidden');
                 prevBtn.classList.remove('flex');
                 nextBtn.classList.add('hidden');
                 nextBtn.classList.remove('flex');
-                counter.classList.add('hidden');
-                dotsBox.innerHTML = '';
+                dotsBox.classList.add('hidden');
                 thumbStrip.classList.add('hidden');
-                thumbStrip.innerHTML = '';
             }
         }
 
         function stepReaderGallery(delta, event) {
             if (event) event.stopPropagation();
+            if (!activeReadingArticleId) return;
             const art = appState.articles.find(a => a.id === activeReadingArticleId);
             if (!art) return;
             const photos = getArticlePhotos(art);
             if (photos.length <= 1) return;
 
             activeReaderSlideIdx = (activeReaderSlideIdx + delta + photos.length) % photos.length;
-            renderReaderGallerySlide(art);
+            renderReaderGallery(art);
         }
 
         function goToReaderSlide(idx, event) {
             if (event) event.stopPropagation();
+            if (!activeReadingArticleId) return;
             const art = appState.articles.find(a => a.id === activeReadingArticleId);
             if (!art) return;
             activeReaderSlideIdx = idx;
-            renderReaderGallerySlide(art);
+            renderReaderGallery(art);
         }
 
         function setupReaderTouchSwipe() {
@@ -4171,102 +4341,92 @@
                 touchStartX = e.changedTouches[0].screenX;
             }, { passive: true });
             stage.addEventListener('touchend', (e) => {
-                const diffX = e.changedTouches[0].screenX - touchStartX;
-                if (Math.abs(diffX) > 45) {
-                    stepReaderGallery(diffX < 0 ? 1 : -1);
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    stepReaderGallery(diff < 0 ? 1 : -1);
                 }
             }, { passive: true });
         }
 
-        function renderReaderLikedBySummary(art) {
-            const box = document.getElementById('readerLikedByBox');
-            const avatarsWrap = document.getElementById('readerLikedByAvatars');
-            if (!box || !avatarsWrap) return;
-
-            const likedUsers = Array.isArray(art.likedByUsers) ? art.likedByUsers : [];
-            const totalLikes = Math.max(art.likes || 0, likedUsers.length);
-
-            if (totalLikes === 0) {
-                box.classList.add('hidden');
+        document.addEventListener('keydown', (e) => {
+            const lb = document.getElementById('photoLightboxModal');
+            if (lb && !lb.classList.contains('hidden')) {
+                if (e.key === 'Escape') closePhotoLightbox();
+                if (e.key === 'ArrowLeft') stepPhotoLightbox(-1);
+                if (e.key === 'ArrowRight') stepPhotoLightbox(1);
                 return;
             }
-
-            box.classList.remove('hidden');
-
-            if (likedUsers.length > 0) {
-                const topUsers = likedUsers.slice(-3).reverse();
-                const latestUser = topUsers[0];
-                const othersCount = totalLikes - 1;
-
-                const avatarsHtml = topUsers.map(u => `
-                    <img src="${u.avatar || 'https://placehold.co/60x60/164636/ffffff?text=U'}" alt="${u.name}" class="w-5 h-5 rounded-full object-cover ring-2 ring-white shrink-0">
-                `).join('');
-
-                const labelText = othersCount > 0
-                    ? `Disukai oleh <strong class="text-slate-900">${latestUser.name}</strong> dan <strong class="text-slate-900">${othersCount} lainnya</strong>`
-                    : `Disukai oleh <strong class="text-slate-900">${latestUser.name}</strong>`;
-
-                avatarsWrap.innerHTML = `
-                    <div class="flex -space-x-1.5 shrink-0">${avatarsHtml}</div>
-                    <span class="text-[11px] text-slate-600 truncate">${labelText}</span>
-                `;
-            } else {
-                avatarsWrap.innerHTML = `
-                    <div class="w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[10px] shrink-0">
-                        <i class="fa-solid fa-heart"></i>
-                    </div>
-                    <span class="text-[11px] text-slate-600 truncate">Disukai oleh <strong class="text-slate-900">${totalLikes} pengunjung</strong></span>
-                `;
+            const reader = document.getElementById('articleReaderModal');
+            if (reader && !reader.classList.contains('hidden')) {
+                if (e.key === 'ArrowLeft') stepReaderGallery(-1);
+                if (e.key === 'ArrowRight') stepReaderGallery(1);
+                if (e.key === 'Escape') closeModal('articleReaderModal');
             }
-        }
+        });
 
-        function openLikedUsersModal() {
-            const art = appState.articles.find(a => a.id === activeReadingArticleId);
+        // ==========================================
+        // LIKE & COMMENTS (SYNCED TO CLOUD FIRESTORE)
+        // ==========================================
+        async function toggleArticleLikeWithGoogle(articleId, clickEvent = null) {
+            const user = getCurrentGoogleUser();
+            if (!user) {
+                openGoogleLoginModal(() => toggleArticleLikeWithGoogle(articleId));
+                return;
+            }
+            const art = appState.articles.find(a => a.id === articleId);
             if (!art) return;
 
-            const likedUsers = Array.isArray(art.likedByUsers) ? [...art.likedByUsers].reverse() : [];
-            const totalLikes = Math.max(art.likes || 0, likedUsers.length);
-            document.getElementById('likedUsersModalCount').textContent = totalLikes;
+            if (!Array.isArray(art.likedByUsers)) art.likedByUsers = [];
+            const existingIdx = art.likedByUsers.findIndex(u => u.email === user.email);
 
-            const listEl = document.getElementById('likedUsersModalList');
-            if (likedUsers.length === 0) {
-                listEl.innerHTML = `
-                    <div class="text-center py-6 text-xs text-slate-500 space-y-1">
-                        <div class="text-rose-500 text-lg"><i class="fa-solid fa-heart"></i></div>
-                        <p class="font-bold text-slate-700">${totalLikes} orang menyukai postingan ini</p>
-                        <p class="text-[11px] text-slate-400">Nama &amp; foto profil muncul untuk pengguna yang login Google.</p>
-                    </div>
-                `;
+            if (existingIdx !== -1) {
+                art.likedByUsers.splice(existingIdx, 1);
+                art.likes = Math.max(0, (art.likes || 1) - 1);
+                showToast(`Batal menyukai postingan`);
             } else {
-                listEl.innerHTML = likedUsers.map(u => `
-                    <div class="flex items-center gap-3 p-2 rounded-2xl hover:bg-slate-50 transition">
-                        <img src="${u.avatar || 'https://placehold.co/80x80/164636/ffffff?text=U'}" alt="${u.name}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
-                        <div class="min-w-0 flex-1">
-                            <div class="text-xs font-extrabold text-slate-900 truncate">${u.name || 'Siswa MTsN 14'}</div>
-                            <div class="text-[10px] text-slate-400 truncate">Akun Google Terverifikasi</div>
-                        </div>
-                        <span class="w-6 h-6 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-[11px] shrink-0">
-                            <i class="fa-solid fa-heart"></i>
-                        </span>
-                    </div>
-                `).join('');
+                art.likedByUsers.push({ name: user.name, email: user.email, avatar: user.avatar });
+                art.likes = (art.likes || 0) + 1;
+                if (clickEvent && clickEvent.clientX) {
+                    spawnHeartBurst(clickEvent.clientX, clickEvent.clientY);
+                }
+                showToast(`Disukai sebagai ${user.name}`);
             }
-            openModal('likedUsersModal');
+
+            renderArticles();
+            if (activeReadingArticleId === articleId) {
+                updateReaderLikeButtonUI(art);
+            }
+
+            try {
+                await db.collection('sanvalas_articles').doc(articleId).update({
+                    likes: art.likes,
+                    likedByUsers: art.likedByUsers
+                });
+            } catch (err) {
+                console.error('Update like error:', err);
+            }
         }
 
-        function updateReaderLikeButtonUI(art) {
-            const btn = document.getElementById('readerLikeBtn');
-            const countSpan = document.getElementById('readerLikesCount');
-            if (!btn || !countSpan) return;
-
-            countSpan.textContent = art.likes || 0;
-            const likedByMe = isArticleLikedByCurrentGoogleUser(art);
-            if (likedByMe) {
-                btn.className = 'flex items-center gap-1.5 bg-rose-600 text-white font-bold text-xs px-4 py-2 rounded-full shadow-sm transition';
-            } else {
-                btn.className = 'flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs px-4 py-2 rounded-full transition';
+        function quickLikeArticle(event, id) {
+            event.stopPropagation();
+            const btn = event.currentTarget;
+            if (btn) {
+                btn.classList.remove('heart-pop-anim');
+                void btn.offsetWidth;
+                btn.classList.add('heart-pop-anim');
             }
-            renderReaderLikedBySummary(art);
+            toggleArticleLikeWithGoogle(id, event);
+        }
+
+        function likeCurrentArticle(event) {
+            if (!activeReadingArticleId) return;
+            const btn = document.getElementById('readerLikeBtn');
+            if (btn) {
+                btn.classList.remove('heart-pop-anim');
+                void btn.offsetWidth;
+                btn.classList.add('heart-pop-anim');
+            }
+            toggleArticleLikeWithGoogle(activeReadingArticleId, event);
         }
 
         function renderCommentGoogleBanner() {
@@ -4276,17 +4436,12 @@
 
             if (!user) {
                 box.innerHTML = `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
                         <div class="text-xs text-slate-600">
-                            <span class="font-extrabold text-slate-900">Ingin ikut berkomentar &amp; menyukai konten ini?</span>
-                            <span class="block text-[11px] text-slate-500 mt-0.5">Masuk terlebih dahulu menggunakan akun Google agar komentar tercatat resmi.</span>
+                            <span class="font-bold text-slate-900">Ingin ikut berkomentar?</span> Masuk dengan Google agar nama &amp; foto profilmu tampil.
                         </div>
-                        <button
-                            type="button"
-                            onclick="triggerGoogleSignInFlow()"
-                            class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs px-3.5 py-2 rounded-xl shadow-2xs flex items-center justify-center gap-2 shrink-0 transition"
-                        >
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+                        <button type="button" onclick="openGoogleLoginModal()" class="shrink-0 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-300 shadow-2xs flex items-center gap-2 transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24">
                                 <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
                                 <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
                                 <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
@@ -4298,28 +4453,16 @@
                 `;
             } else {
                 box.innerHTML = `
-                    <form onsubmit="submitComment(event)" class="space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px]">
+                    <form onsubmit="submitGoogleComment(event)" class="space-y-2">
+                        <div class="flex items-center justify-between text-[11px] text-slate-600">
                             <div class="flex items-center gap-2">
-                                <img src="${user.avatar}" alt="${user.name}" class="w-6 h-6 rounded-full object-cover border border-slate-300">
-                                <div>
-                                    <span class="font-extrabold text-slate-900">${user.name}</span>
-                                    <span class="text-slate-400 ml-1">(${user.email})</span>
-                                </div>
+                                <img src="${user.avatar}" class="w-5 h-5 rounded-full object-cover border border-slate-300" alt="">
+                                <span>Berkomentar sebagai <strong class="text-slate-900">${user.name}</strong></span>
                             </div>
-                            <button type="button" onclick="triggerGoogleSignInFlow()" class="text-emerald-800 hover:underline font-bold">Ganti Akun</button>
                         </div>
                         <div class="flex gap-2">
-                            <input
-                                id="commentTextInput"
-                                type="text"
-                                required
-                                placeholder="Tulis komentar positif sebagai ${user.name}..."
-                                class="flex-1 rounded-xl bg-white border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:border-emerald-700"
-                            >
-                            <button type="submit" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0 shadow-2xs">
-                                Kirim
-                            </button>
+                            <input id="googleCommentInput" type="text" required placeholder="Tulis komentar positifmu di sini..." class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-emerald-700">
+                            <button type="submit" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0">Kirim</button>
                         </div>
                     </form>
                 `;
@@ -4327,122 +4470,65 @@
         }
 
         function renderReaderComments(art) {
-            const list = document.getElementById('readerCommentsList');
-            const comments = art.commentsList || [];
-            document.getElementById('readerCommentsCount').textContent = comments.length;
+            const listEl = document.getElementById('readerCommentsList');
+            const countEl = document.getElementById('readerCommentsCount');
+            const comments = Array.isArray(art.commentsList) ? art.commentsList : [];
+            if (countEl) countEl.textContent = comments.length;
+            if (!listEl) return;
 
             if (comments.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada komentar. Login Google dan jadilah yang pertama berkomentar!</p>`;
+                listEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">Belum ada komentar. Jadilah yang pertama berkomentar!</div>`;
                 return;
             }
-            list.innerHTML = comments.map((c, idx) => `
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 text-xs flex items-start justify-between gap-2.5">
-                    <div class="flex items-start gap-2.5 min-w-0">
-                        <img src="${c.avatar || 'https://placehold.co/80x80/164636/ffffff?text=' + encodeURIComponent((c.name || 'S').charAt(0))}" alt="${c.name}" class="w-7 h-7 rounded-full object-cover shrink-0 mt-0.5 border border-slate-200">
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="font-extrabold text-slate-900">${c.name}</span>
-                                <span class="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-1.5 py-0.5 rounded">Google</span>
-                                <span class="text-[10px] text-slate-400">&bull; ${c.time}</span>
-                            </div>
-                            <p class="text-slate-700 mt-1 break-words leading-relaxed">${c.text}</p>
+
+            listEl.innerHTML = comments.map(c => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-2.5">
+                    <img src="${c.avatar || 'https://placehold.co/80x80/164636/ffffff?text=S'}" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" alt="">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-900 truncate">${c.author}</span>
+                            <span class="text-[10px] text-slate-400 shrink-0">${c.time}</span>
                         </div>
+                        <p class="text-xs text-slate-700 mt-0.5 leading-relaxed break-words">${c.text}</p>
                     </div>
-                    <button type="button" onclick="deleteComment(${idx})" class="edit-only text-rose-500 hover:text-rose-700 text-[11px] font-bold shrink-0" title="Hapus Komentar">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
                 </div>
             `).join('');
         }
 
-        async function toggleArticleLikeWithGoogle(articleId, clickX = null, clickY = null, btnEl = null) {
-            const user = getCurrentGoogleUser();
-            if (!user) {
-                triggerGoogleSignInFlow(() => toggleArticleLikeWithGoogle(articleId, clickX, clickY, btnEl));
-                return;
-            }
-            const art = appState.articles.find(a => a.id === articleId);
-            if (!art) return;
-
-            if (!Array.isArray(art.likedByUsers)) art.likedByUsers = [];
-            const existingIdx = art.likedByUsers.findIndex(u => u.email === user.email);
-            let newLikes = art.likes || 0;
-
-            if (existingIdx >= 0) {
-                art.likedByUsers.splice(existingIdx, 1);
-                newLikes = Math.max(0, newLikes - 1);
-                showToast('Tanda suka dibatalkan');
-            } else {
-                art.likedByUsers.push({
-                    name: user.name,
-                    email: user.email,
-                    avatar: user.avatar
-                });
-                newLikes = newLikes + 1;
-                if (typeof clickX === 'number' && typeof clickY === 'number') {
-                    spawnHeartBurst(clickX, clickY);
-                }
-                showToast(`Menyukai konten sebagai ${user.name}`);
-            }
-
-            if (btnEl) {
-                btnEl.classList.remove('heart-pop-anim');
-                void btnEl.offsetWidth;
-                btnEl.classList.add('heart-pop-anim');
-            }
-
-            art.likes = newLikes;
-            updateReaderLikeButtonUI(art);
-            renderArticles();
-
-            try {
-                await db.collection('sanvalas_articles').doc(articleId).update({
-                    likes: newLikes,
-                    likedByUsers: art.likedByUsers
-                });
-            } catch (err) {
-                console.error('Update like error:', err);
-            }
-        }
-
-        function likeCurrentArticle(e) {
-            if (!activeReadingArticleId) return;
-            toggleArticleLikeWithGoogle(activeReadingArticleId, e ? e.clientX : null, e ? e.clientY : null, e ? e.currentTarget : null);
-        }
-
-        function quickLikeArticle(e, id) {
-            e.stopPropagation();
-            toggleArticleLikeWithGoogle(id, e.clientX, e.clientY, e.currentTarget);
-        }
-
-        async function submitComment(e) {
+        async function submitGoogleComment(e) {
             e.preventDefault();
             const user = getCurrentGoogleUser();
             if (!user) {
-                triggerGoogleSignInFlow();
+                openGoogleLoginModal();
                 return;
             }
+            const input = document.getElementById('googleCommentInput');
+            const text = input.value.trim();
+            if (!text || !activeReadingArticleId) return;
+
             const art = appState.articles.find(a => a.id === activeReadingArticleId);
             if (!art) return;
-            const inputEl = document.getElementById('commentTextInput');
-            const text = inputEl ? inputEl.value.trim() : '';
-            if (!text) return;
 
             if (!Array.isArray(art.commentsList)) art.commentsList = [];
-            art.commentsList.push({
-                name: user.name,
-                email: user.email,
+            const newComment = {
+                id: 'c-' + Date.now(),
+                author: user.name,
                 avatar: user.avatar,
                 text,
                 time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-            });
-            inputEl.value = '';
+            };
+
+            art.commentsList.push(newComment);
+            art.comments = art.commentsList.length;
+            input.value = '';
+
             renderReaderComments(art);
             renderArticles();
 
             try {
-                await db.collection('sanvalas_articles').doc(art.id).update({
-                    commentsList: art.commentsList
+                await db.collection('sanvalas_articles').doc(activeReadingArticleId).update({
+                    commentsList: art.commentsList,
+                    comments: art.commentsList.length
                 });
                 showToast('Komentar berhasil dikirim secara online!');
             } catch (err) {
@@ -4450,44 +4536,54 @@
             }
         }
 
-        async function deleteComment(idx) {
-            const art = appState.articles.find(a => a.id === activeReadingArticleId);
-            if (!art || !art.commentsList) return;
-            art.commentsList.splice(idx, 1);
-            await db.collection('sanvalas_articles').doc(art.id).update({
-                commentsList: art.commentsList
-            });
-            showToast('Komentar dihapus');
-        }
-
+        // ==========================================
+        // EDITOR MEDIA HANDLERS (UNLIMITED PHOTOS & VIDEOS)
+        // ==========================================
         async function handleMultiFileUploadToEditor(event) {
             const files = Array.from(event.target.files || []);
             if (files.length === 0) return;
-            showToast('Memproses foto / video...');
-            try {
-                for (const file of files) {
-                    const mediaUrl = await uploadMediaFileToCloud(file, 'articles');
-                    editorPhotosDraft.push(mediaUrl);
-                }
-                renderEditorPhotosPreview();
-                showToast(`${files.length} media siap diterbitkan!`);
-            } catch (err) {
-                showToast(err.message);
+
+            const submitBtn = document.getElementById('saveArticleSubmitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Mengunggah Media...';
             }
-            event.target.value = '';
+
+            let successCount = 0;
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    updateUploadProgressUI('editor', true, `Mengunggah file ${i + 1} dari ${files.length}...`, ((i) / files.length) * 100);
+                    const url = await uploadMediaFileToCloud(file, 'articles', (filePct) => {
+                        const overallPct = ((i + filePct / 100) / files.length) * 100;
+                        updateUploadProgressUI('editor', true, `Mengunggah file ${i + 1} dari ${files.length}...`, overallPct);
+                    });
+                    editorPhotosDraft.push(url);
+                    successCount++;
+                    renderEditorPhotosPreview();
+                }
+                if (successCount > 0) {
+                    showToast(`${successCount} foto/video berhasil ditambahkan tanpa batas!`);
+                }
+            } catch (err) {
+                showToast(err.message || 'Sebagian file gagal diunggah');
+            } finally {
+                updateUploadProgressUI('editor', false);
+                event.target.value = '';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Simpan & Terbitkan';
+                }
+            }
         }
 
         function addPhotoUrlToEditorList() {
             const input = document.getElementById('editArticleImage');
-            const val = input.value.trim();
-            if (!val) {
-                showToast('Masukkan link Instagram, TikTok, YouTube, atau gambar terlebih dahulu');
-                return;
-            }
-            editorPhotosDraft.push(val);
+            const url = input.value.trim();
+            if (!url) return;
+            editorPhotosDraft.push(url);
             input.value = '';
             renderEditorPhotosPreview();
-            showToast('Link media ditambahkan ke slide!');
         }
 
         function removeEditorPhotoAt(idx) {
@@ -4498,28 +4594,27 @@
         async function saveArticleFromModal(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('saveArticleSubmitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Menyimpan ke Cloud...';
+            }
+
             const id = document.getElementById('editArticleId').value;
             const title = document.getElementById('editArticleTitle').value.trim();
             const category = document.getElementById('editArticleCategory').value;
             const date = document.getElementById('editArticleDate').value.trim();
-            const pendingUrl = document.getElementById('editArticleImage').value.trim();
-            const body = document.getElementById('editArticleBody').value.trim();
-
-            if (pendingUrl) {
-                editorPhotosDraft.push(pendingUrl);
+            const pendingInputUrl = document.getElementById('editArticleImage').value.trim();
+            if (pendingInputUrl) {
+                editorPhotosDraft.push(pendingInputUrl);
                 document.getElementById('editArticleImage').value = '';
             }
+            const body = document.getElementById('editArticleBody').value.trim();
 
-            const finalPhotos = sortDraftMediaCoverFirst(
-                editorPhotosDraft.length > 0
-                    ? [...editorPhotosDraft]
-                    : ['https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80']
-            );
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Menyimpan...';
-            }
+            const rawMediaList = editorPhotosDraft.length > 0
+                ? [...editorPhotosDraft]
+                : ['https://placehold.co/800x500/164636/ffffff?text=Sanvalas+Story'];
+            const finalPhotos = sortDraftMediaCoverFirst(rawMediaList);
+            const coverImage = finalPhotos[0];
 
             try {
                 if (id) {
@@ -4527,32 +4622,34 @@
                         title,
                         category,
                         date,
-                        image: finalPhotos[0],
+                        image: coverImage,
                         images: finalPhotos,
                         imagePosition: 'center center',
                         body
                     });
-                    showToast('Perubahan konten berhasil disimpan online!');
+                    showToast('Postingan berhasil diperbarui secara online!');
                 } else {
                     const newId = 'art-' + Date.now();
                     await db.collection('sanvalas_articles').doc(newId).set({
                         title,
                         category,
                         date,
-                        image: finalPhotos[0],
+                        image: coverImage,
                         images: finalPhotos,
                         imagePosition: 'center center',
                         likes: 0,
                         likedByUsers: [],
-                        body,
+                        comments: 0,
                         commentsList: [],
+                        body,
                         createdAt: Date.now()
                     });
-                    showToast('Konten baru berhasil diterbitkan online!');
+                    showToast('Konten baru berhasil diterbitkan ke seluruh pengunjung!');
                 }
                 closeModal('articleEditorModal');
             } catch (err) {
-                showToast('Gagal menyimpan konten: ' + err.message);
+                console.error('Save article error:', err);
+                showToast('Gagal menyimpan ke cloud: ' + err.message);
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
@@ -4562,25 +4659,69 @@
         }
 
         // ==========================================
-        // STUDENT WORK SUBMISSION & INBOX
+        // ABOUT MODAL & STUDENT WORK SUBMISSION + INBOX
         // ==========================================
-        function openSubmitWorkModal(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
+        function openAboutModal(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            renderAboutSectionUI();
+            openModal('aboutModal');
+        }
+
+        function openSubmitWorkModal(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
             }
             syncCategoryDropdowns();
             studentSubPhotosDraft = [];
             renderStudentSubPhotosPreview();
-            const nameEl = document.getElementById('subName');
-            const titleEl = document.getElementById('subTitle');
-            const imgEl = document.getElementById('subImage');
-            const descEl = document.getElementById('subDesc');
-            if (nameEl) nameEl.value = '';
-            if (titleEl) titleEl.value = '';
-            if (imgEl) imgEl.value = '';
-            if (descEl) descEl.value = '';
             openModal('submitWorkModal');
+        }
+
+        async function handleStudentMultiFileUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const submitBtn = document.getElementById('submitWorkBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Mengunggah...';
+            }
+
+            let successCount = 0;
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    updateUploadProgressUI('sub', true, `Mengunggah file ${i + 1} dari ${files.length}...`, (i / files.length) * 100);
+                    const url = await uploadMediaFileToCloud(file, 'student_works', (filePct) => {
+                        const overallPct = ((i + filePct / 100) / files.length) * 100;
+                        updateUploadProgressUI('sub', true, `Mengunggah file ${i + 1} dari ${files.length}...`, overallPct);
+                    });
+                    studentSubPhotosDraft.push(url);
+                    successCount++;
+                    renderStudentSubPhotosPreview();
+                }
+                if (successCount > 0) {
+                    showToast(`${successCount} foto/video karyamu siap dikirim!`);
+                }
+            } catch (err) {
+                showToast(err.message || 'Sebagian file gagal diunggah');
+            } finally {
+                updateUploadProgressUI('sub', false);
+                event.target.value = '';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Kirim Sekarang';
+                }
+            }
+        }
+
+        function removeStudentSubPhotoAt(idx) {
+            studentSubPhotosDraft.splice(idx, 1);
+            renderStudentSubPhotosPreview();
         }
 
         function renderStudentSubPhotosPreview() {
@@ -4593,100 +4734,106 @@
                 return;
             }
             box.classList.remove('hidden');
-            box.innerHTML = studentSubPhotosDraft.map((url, idx) => renderMediaPreviewItemHtml(url, idx, 'removeStudentSubPhotoAt')).join('');
-        }
-
-        async function handleStudentMultiFileUpload(event) {
-            const files = Array.from(event.target.files || []);
-            if (files.length === 0) return;
-            showToast('Mengunggah foto/video karya...');
-            try {
-                for (const file of files) {
-                    const mediaUrl = await uploadMediaFileToCloud(file, 'student_works');
-                    studentSubPhotosDraft.push(mediaUrl);
-                }
-                renderStudentSubPhotosPreview();
-                showToast(`${files.length} file karya siap dikirim!`);
-            } catch (err) {
-                showToast(err.message);
-            }
-            event.target.value = '';
-        }
-
-        function removeStudentSubPhotoAt(idx) {
-            studentSubPhotosDraft.splice(idx, 1);
-            renderStudentSubPhotosPreview();
+            box.innerHTML = studentSubPhotosDraft.map((url, idx) => renderMediaPreviewItemHtml(url, idx, 'removeStudentSubPhotoAt', 'center center')).join('');
         }
 
         async function submitStudentWork(e) {
             e.preventDefault();
-            const submitBtn = document.getElementById('submitWorkBtn');
+            const btn = document.getElementById('submitWorkBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Mengirim...';
+            }
             const name = document.getElementById('subName').value.trim();
             const category = document.getElementById('subCat').value;
             const title = document.getElementById('subTitle').value.trim();
-            const imageInputVal = document.getElementById('subImage').value.trim();
+            const linkImg = document.getElementById('subImage').value.trim();
             const desc = document.getElementById('subDesc').value.trim();
 
-            if (imageInputVal) {
-                studentSubPhotosDraft.push(imageInputVal);
-            }
-
-            const finalPhotos = sortDraftMediaCoverFirst(
-                studentSubPhotosDraft.length > 0
-                    ? [...studentSubPhotosDraft]
-                    : ['https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80']
-            );
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Mengirim...';
-            }
+            const rawMedia = [...studentSubPhotosDraft];
+            if (linkImg) rawMedia.push(linkImg);
+            const finalPhotos = sortDraftMediaCoverFirst(rawMedia);
 
             try {
-                const subId = 'sub-' + Date.now();
-                await db.collection('sanvalas_inbox').doc(subId).set({
-                    name,
+                await db.collection('sanvalas_inbox').add({
+                    sender: name,
                     category,
                     title,
-                    image: finalPhotos[0],
+                    image: finalPhotos[0] || 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
                     images: finalPhotos,
                     desc,
                     time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
                     createdAt: Date.now()
                 });
+                e.target.reset();
                 studentSubPhotosDraft = [];
                 renderStudentSubPhotosPreview();
                 closeModal('submitWorkModal');
-                showToast('Karyamu berhasil dikirim ke Tim Kreatif OSIS MTsN 14!');
+                showToast('Karyamu berhasil dikirim ke Tim Kreatif OSIS!');
             } catch (err) {
                 showToast('Gagal mengirim karya: ' + err.message);
             } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Kirim Sekarang';
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Kirim Sekarang';
                 }
             }
         }
 
         // ==========================================
-        // STUDENT PRESTASI SUBMISSION (AUTO CATEGORY: PRESTASI)
+        // KIRIM PRESTASI SISWA (OTOMATIS KATEGORI PRESTASI)
         // ==========================================
-        function openSubmitPrestasiModal(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
+        function openSubmitPrestasiModal(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
             }
             studentPrestasiPhotosDraft = [];
             renderStudentPrestasiPhotosPreview();
-            const nameEl = document.getElementById('presName');
-            const titleEl = document.getElementById('presTitle');
-            const imgEl = document.getElementById('presImage');
-            const descEl = document.getElementById('presDesc');
-            if (nameEl) nameEl.value = '';
-            if (titleEl) titleEl.value = '';
-            if (imgEl) imgEl.value = '';
-            if (descEl) descEl.value = '';
             openModal('submitPrestasiModal');
+        }
+
+        async function handlePrestasiMultiFileUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const submitBtn = document.getElementById('submitPrestasiBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Mengunggah...';
+            }
+
+            let successCount = 0;
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    updateUploadProgressUI('pres', true, `Mengunggah file ${i + 1} dari ${files.length}...`, (i / files.length) * 100);
+                    const url = await uploadMediaFileToCloud(file, 'student_prestasi', (filePct) => {
+                        const overallPct = ((i + filePct / 100) / files.length) * 100;
+                        updateUploadProgressUI('pres', true, `Mengunggah file ${i + 1} dari ${files.length}...`, overallPct);
+                    });
+                    studentPrestasiPhotosDraft.push(url);
+                    successCount++;
+                    renderStudentPrestasiPhotosPreview();
+                }
+                if (successCount > 0) {
+                    showToast(`${successCount} dokumentasi prestasi siap dikirim!`);
+                }
+            } catch (err) {
+                showToast(err.message || 'Sebagian file gagal diunggah');
+            } finally {
+                updateUploadProgressUI('pres', false);
+                event.target.value = '';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-trophy"></i> <span>Kirim Prestasi</span>';
+                }
+            }
+        }
+
+        function removeStudentPrestasiPhotoAt(idx) {
+            studentPrestasiPhotosDraft.splice(idx, 1);
+            renderStudentPrestasiPhotosPreview();
         }
 
         function renderStudentPrestasiPhotosPreview() {
@@ -4699,76 +4846,47 @@
                 return;
             }
             box.classList.remove('hidden');
-            box.innerHTML = studentPrestasiPhotosDraft.map((url, idx) => renderMediaPreviewItemHtml(url, idx, 'removeStudentPrestasiPhotoAt')).join('');
-        }
-
-        async function handlePrestasiMultiFileUpload(event) {
-            const files = Array.from(event.target.files || []);
-            if (files.length === 0) return;
-            showToast('Mengunggah dokumentasi prestasi...');
-            try {
-                for (const file of files) {
-                    const mediaUrl = await uploadMediaFileToCloud(file, 'student_prestasi');
-                    studentPrestasiPhotosDraft.push(mediaUrl);
-                }
-                renderStudentPrestasiPhotosPreview();
-                showToast(`${files.length} file prestasi siap dikirim!`);
-            } catch (err) {
-                showToast(err.message);
-            }
-            event.target.value = '';
-        }
-
-        function removeStudentPrestasiPhotoAt(idx) {
-            studentPrestasiPhotosDraft.splice(idx, 1);
-            renderStudentPrestasiPhotosPreview();
+            box.innerHTML = studentPrestasiPhotosDraft.map((url, idx) => renderMediaPreviewItemHtml(url, idx, 'removeStudentPrestasiPhotoAt', 'center center')).join('');
         }
 
         async function submitStudentPrestasi(e) {
             e.preventDefault();
-            const submitBtn = document.getElementById('submitPrestasiBtn');
+            const btn = document.getElementById('submitPrestasiBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Mengirim...';
+            }
             const name = document.getElementById('presName').value.trim();
             const title = document.getElementById('presTitle').value.trim();
-            const imageInputVal = document.getElementById('presImage').value.trim();
+            const linkImg = document.getElementById('presImage').value.trim();
             const desc = document.getElementById('presDesc').value.trim();
 
-            if (imageInputVal) {
-                studentPrestasiPhotosDraft.push(imageInputVal);
-            }
-
-            const finalPhotos = sortDraftMediaCoverFirst(
-                studentPrestasiPhotosDraft.length > 0
-                    ? [...studentPrestasiPhotosDraft]
-                    : ['https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=900&q=80']
-            );
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Mengirim...</span>';
-            }
+            const rawMedia = [...studentPrestasiPhotosDraft];
+            if (linkImg) rawMedia.push(linkImg);
+            const finalPhotos = sortDraftMediaCoverFirst(rawMedia);
 
             try {
-                const presId = 'pres-' + Date.now();
-                await db.collection('sanvalas_inbox').doc(presId).set({
-                    name,
+                await db.collection('sanvalas_inbox').add({
+                    sender: name,
                     category: 'Prestasi',
                     title,
-                    image: finalPhotos[0],
+                    image: finalPhotos[0] || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
                     images: finalPhotos,
                     desc,
                     time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
                     createdAt: Date.now()
                 });
+                e.target.reset();
                 studentPrestasiPhotosDraft = [];
                 renderStudentPrestasiPhotosPreview();
                 closeModal('submitPrestasiModal');
-                showToast('Laporan prestasimu berhasil dikirim ke Tim Kreatif OSIS MTsN 14!');
+                showToast('Laporan prestasimu berhasil dikirim ke Tim Kreatif OSIS!');
             } catch (err) {
                 showToast('Gagal mengirim prestasi: ' + err.message);
             } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fa-solid fa-trophy"></i> <span>Kirim Prestasi</span>';
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-trophy"></i> <span>Kirim Prestasi</span>';
                 }
             }
         }
@@ -4778,33 +4896,44 @@
             if (badge) badge.textContent = appState.inbox.length;
         }
 
-        function openInboxModal() {
-            renderInboxListUI();
-            openModal('inboxModal');
-        }
-
         function renderInboxListUI() {
             const container = document.getElementById('inboxListContainer');
             if (!container) return;
             if (appState.inbox.length === 0) {
-                container.innerHTML = `<p class="text-slate-500 text-center py-6">Belum ada kiriman karya/prestasi baru dari siswa.</p>`;
+                container.innerHTML = `<div class="text-center py-8 text-slate-400">Belum ada kiriman karya atau prestasi masuk dari siswa.</div>`;
             } else {
-                container.innerHTML = appState.inbox.map((item, idx) => {
-                    const countPhotos = Array.isArray(item.images) ? item.images.length : 1;
+                container.innerHTML = appState.inbox.map((item) => {
+                    const mediaList = Array.isArray(item.images) && item.images.length > 0 ? item.images : (item.image ? [item.image] : []);
+                    const hasMedia = mediaList.length > 0;
                     const isPrestasi = (item.category || '').toLowerCase() === 'prestasi';
                     return `
                         <div class="p-3.5 rounded-xl border ${isPrestasi ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="font-extrabold text-slate-900">${item.title}</span>
-                                <span class="text-[11px] font-bold ${isPrestasi ? 'text-amber-900 bg-amber-200' : 'text-emerald-900 bg-emerald-100'} px-2 py-0.5 rounded-full flex items-center gap-1">
-                                    ${isPrestasi ? '<i class="fa-solid fa-trophy text-[9px]"></i>' : ''} ${item.category} (${countPhotos} Media)
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold ${isPrestasi ? 'text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full text-[11px]' : 'text-emerald-900'}">
+                                    ${isPrestasi ? '<i class="fa-solid fa-trophy mr-1"></i>' : ''}${item.sender} &bull; ${item.category}
                                 </span>
+                                <span class="text-[11px] text-slate-400">${item.time}</span>
                             </div>
-                            <div class="text-[11px] text-slate-500">Pengirim: <strong>${item.name}</strong> &bull; ${item.time}</div>
-                            <p class="text-slate-600">${item.desc}</p>
+                            <div class="font-extrabold text-slate-900 text-sm">${item.title}</div>
+                            <p class="text-slate-600 leading-relaxed">${item.desc}</p>
+                            ${hasMedia ? `
+                                <div class="flex items-center gap-2 overflow-x-auto py-1">
+                                    ${mediaList.slice(0, 4).map(m => {
+                                        if (isDirectVideoUrl(m)) {
+                                            return `<video src="${m}#t=0.5" muted playsinline class="w-16 h-12 rounded-lg object-cover bg-black border border-slate-300 shrink-0"></video>`;
+                                        }
+                                        const sI = getSocialEmbedInfo(m);
+                                        if (sI) {
+                                            return `<div class="w-16 h-12 rounded-lg bg-slate-900 text-white flex flex-col items-center justify-center text-[9px] font-bold shrink-0"><i class="${sI.icon} text-xs mb-0.5"></i>${sI.platform}</div>`;
+                                        }
+                                        return `<img src="${m}" class="w-16 h-12 rounded-lg object-cover border border-slate-300 shrink-0" alt="">`;
+                                    }).join('')}
+                                    ${mediaList.length > 4 ? `<span class="text-[11px] font-bold text-slate-500">+${mediaList.length - 4} lainnya</span>` : ''}
+                                </div>
+                            ` : ''}
                             <div class="flex justify-end gap-2 pt-1">
-                                <button type="button" onclick="deleteInboxItem(${idx})" class="px-3 py-1 rounded-lg text-rose-600 hover:bg-rose-50 font-bold">Hapus</button>
-                                <button type="button" onclick="publishInboxItem(${idx})" class="bg-emerald-900 hover:bg-emerald-950 text-white font-bold px-3.5 py-1.5 rounded-lg">Terbitkan ke Beranda</button>
+                                <button type="button" onclick="deleteInboxItem('${item.id}')" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
+                                <button type="button" onclick="publishInboxItem('${item.id}')" class="px-3 py-1 rounded-lg bg-emerald-800 text-white font-bold hover:bg-emerald-900">Terbitkan ke Beranda</button>
                             </div>
                         </div>
                     `;
@@ -4812,105 +4941,55 @@
             }
         }
 
-        async function publishInboxItem(idx) {
-            const item = appState.inbox[idx];
+        function openInboxModal() {
+            renderInboxListUI();
+            openModal('inboxModal');
+        }
+
+        async function publishInboxItem(inboxId) {
+            const item = appState.inbox.find(x => x.id === inboxId);
             if (!item) return;
-            const mediaList = sortDraftMediaCoverFirst(
-                Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.image]
-            );
+
+            const rawMedia = Array.isArray(item.images) && item.images.length > 0
+                ? [...item.images]
+                : (item.image ? [item.image] : ['https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80']);
+            const orderedMedia = sortDraftMediaCoverFirst(rawMedia);
+
+            const newArtId = 'art-' + Date.now();
             try {
-                const newId = 'art-' + Date.now();
-                await db.collection('sanvalas_articles').doc(newId).set({
-                    title: item.title,
+                await db.collection('sanvalas_articles').doc(newArtId).set({
+                    title: `${item.title} (Karya ${item.sender})`,
                     category: item.category,
                     date: item.time,
-                    image: mediaList[0],
-                    images: mediaList,
+                    image: orderedMedia[0],
+                    images: orderedMedia,
                     imagePosition: 'center center',
                     likes: 0,
                     likedByUsers: [],
-                    body: `${item.desc}\n\n(Karya dikirim oleh: ${item.name})`,
+                    comments: 0,
                     commentsList: [],
+                    body: `Kontribusi siswa oleh ${item.sender}:\n\n${item.desc}`,
                     createdAt: Date.now()
                 });
-                await db.collection('sanvalas_inbox').doc(item.id).delete();
-                showToast('Karya siswa berhasil diterbitkan online ke beranda!');
+                await db.collection('sanvalas_inbox').doc(inboxId).delete();
+                showToast('Karya siswa berhasil diterbitkan ke halaman utama secara online!');
             } catch (err) {
                 showToast('Gagal menerbitkan karya: ' + err.message);
             }
         }
 
-        async function deleteInboxItem(idx) {
-            const item = appState.inbox[idx];
-            if (!item) return;
-            await db.collection('sanvalas_inbox').doc(item.id).delete();
-            showToast('Kiriman dihapus');
-        }
-
-        function openAboutModal(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
+        async function deleteInboxItem(inboxId) {
+            try {
+                await db.collection('sanvalas_inbox').doc(inboxId).delete();
+                showToast('Kiriman dihapus');
+            } catch (err) {
+                showToast('Gagal menghapus: ' + err.message);
             }
-            renderAboutSectionUI();
-            openModal('aboutModal');
-        }
-
-        function openModal(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.classList.remove('hidden');
-                el.classList.add('flex');
-            }
-        }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.classList.add('hidden');
-                el.classList.remove('flex');
-            }
-            if (id === 'articleReaderModal') {
-                setReaderFullscreenState(false);
-                closePhotoLightbox();
-                const vidEl = document.getElementById('readerVideo');
-                if (vidEl) {
-                    vidEl.pause();
-                    vidEl.removeAttribute('src');
-                }
-                const iframeEl = document.getElementById('readerIframe');
-                if (iframeEl) {
-                    iframeEl.src = 'about:blank';
-                }
-                activeReadingArticleId = null;
-            }
-        }
-
-        function scrollToSection(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const box = document.getElementById('toastBox');
-            document.getElementById('toastMessage').textContent = msg;
-            box.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-            }, 3200);
         }
 
         async function resetToDefaultData() {
-            if (confirm('Kembalikan pengaturan banner, foto atas & kategori ke bawaan?')) {
+            try {
+                localStorage.removeItem(SETTINGS_CACHE_KEY);
                 appState.heroBadge = defaultState.heroBadge;
                 appState.heroTitle1 = defaultState.heroTitle1;
                 appState.heroTitle2 = defaultState.heroTitle2;
@@ -4931,8 +5010,52 @@
                 renderAboutSectionUI();
                 renderCategoriesBar();
                 syncCategoryDropdowns();
-                showToast('Pengaturan banner & kategori dikembalikan ke default');
+                showToast('Pengaturan tampilan direset ke default.');
+            } catch (err) {
+                showToast('Gagal mereset pengaturan: ' + err.message);
             }
+        }
+
+        // ==========================================
+        // MODAL & TOAST HELPERS
+        // ==========================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            if (id === 'articleReaderModal') {
+                const videoEl = document.getElementById('readerVideo');
+                if (videoEl) {
+                    videoEl.pause();
+                    videoEl.removeAttribute('src');
+                    videoEl.load();
+                }
+                const iframeEl = document.getElementById('readerIframe');
+                if (iframeEl) {
+                    iframeEl.src = '';
+                }
+                activeReadingArticleId = null;
+                isReaderFullscreen = false;
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3400);
         }
     </script>
 </body>
