@@ -1746,6 +1746,9 @@
                         </div>
                         <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shadow-2xs shrink-0">
                             <i class="fa-solid fa-photo-film"></i> Upload Foto / Video
+                            <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMultiFileUploadToEditor(event)">
+                        </label>
+                    </div>
                     <div id="editorUploadProgressWrap" class="hidden space-y-1.5 bg-white p-2.5 rounded-xl border border-emerald-200">
                         <div class="flex items-center justify-between text-[11px] font-bold text-emerald-900 gap-2">
                             <span id="editorUploadProgressLabel" class="truncate"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Memproses media...</span>
@@ -1812,6 +1815,9 @@
                         </div>
                         <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shrink-0">
                             <i class="fa-solid fa-photo-film"></i> Pilih Foto / Video
+                            <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleStudentMultiFileUpload(event)">
+                        </label>
+                    </div>
                     <div id="subUploadProgressWrap" class="hidden space-y-1.5 bg-white p-2 rounded-xl border border-emerald-200">
                         <div class="flex items-center justify-between text-[11px] font-bold text-emerald-900 gap-2">
                             <span id="subUploadProgressLabel" class="truncate"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Memproses...</span>
@@ -1882,6 +1888,9 @@
                         </div>
                         <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1.5 shrink-0">
                             <i class="fa-solid fa-photo-film"></i> Pilih Foto / Video
+                            <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handlePrestasiMultiFileUpload(event)">
+                        </label>
+                    </div>
                     <div id="presUploadProgressWrap" class="hidden space-y-1.5 bg-white p-2 rounded-xl border border-emerald-200">
                         <div class="flex items-center justify-between text-[11px] font-bold text-emerald-900 gap-2">
                             <span id="presUploadProgressLabel" class="truncate"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Memproses...</span>
@@ -1983,6 +1992,97 @@
                 <div class="flex gap-2">
                     <input id="publicUrlDisplay" type="text" readonly class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-mono">
                     <button type="button" onclick="copyUrlFromInput('publicUrlDisplay', 'Link pengunjung disalin!')" class="bg-slate-800 text-white font-bold px-3 py-2 rounded-xl">Salin</button>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <label class="block font-bold text-slate-700">Link Khusus Tim Kreatif:</label>
+                <div class="flex gap-2">
+                    <input id="creatorUrlDisplay" type="text" readonly class="flex-1 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 font-mono">
+                    <button type="button" onclick="copyUrlFromInput('creatorUrlDisplay', 'Link Tim Kreatif disalin!')" class="bg-emerald-900 text-white font-bold px-3 py-2 rounded-xl">Salin</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FOOTER -->
+    <!-- ========================================== -->
+    <footer class="bg-sanvalas-950 text-white/80 border-t border-white/10 mt-10 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-1 bg-white/10 px-1.5 py-1 rounded-lg border border-white/15">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <img id="footerLogoMtsImg" src="" alt="MTsN 14" class="hidden w-full h-full object-contain">
+                        <svg id="footerLogoMtsSvg" viewBox="0 0 120 132" class="w-full h-full">
+                            <path d="M60 6 C82 17, 102 21, 108 23 C109 68, 92 96, 60 110 C28 96, 11 68, 12 23 C18 21, 38 17, 60 6 Z" fill="#0088ff" stroke="#fde047" stroke-width="5"/>
+                            <text x="60" y="36" text-anchor="middle" fill="#fde047" font-family="Georgia,serif" font-weight="900" font-size="16">MTsN 14</text>
+                        </svg>
+                    </div>
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <img id="footerLogoOsisImg" src="" alt="OSIS" class="hidden w-full h-full object-contain">
+                        <svg id="footerLogoOsisSvg" viewBox="0 0 120 132" class="w-full h-full">
+                            <path d="M60 7 C84 20, 104 23, 109 25 C109 73, 90 102, 60 122 C30 102, 11 73, 11 25 C16 23, 36 20, 60 7 Z" fill="#b91c1c" stroke="#ffffff" stroke-width="5"/>
+                        </svg>
+                    </div>
+                </div>
+                <span onclick="handleSecretFooterClick()" class="font-bold text-white cursor-default select-none">&copy; 2026 SANVALAS STORY &bull; Tim Kreatif OSIS MTsN 14 Jakarta Timur</span>
+            </div>
+            <div class="text-white/60">Kreatif &bull; Informatif &bull; Positif</div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox" class="hidden fixed bottom-5 right-5 z-[90] bg-emerald-950 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl border border-emerald-700/70 flex items-center gap-2.5 max-w-xs sm:max-w-sm">
+        <i class="fa-solid fa-circle-check text-amber-400 text-sm shrink-0"></i>
+        <span id="toastMessage">Tersimpan!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // KONFIGURASI FIREBASE & STATE GLOBAL
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDemoSanvalasStoryKey14JKT",
+            authDomain: "sanvalas-story.firebaseapp.com",
+            projectId: "sanvalas-story",
+            storageBucket: "sanvalas-story.appspot.com",
+            messagingSenderId: "142026142026",
+            appId: "1:142026142026:web:sanvalas14jkt"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        const CREATOR_PIN = 'sanvalas14';
+        const SETTINGS_CACHE_KEY = 'sanvalas_settings_cache_v3';
+        let currentGoogleUser = null;
+        let pendingAfterLoginAction = null;
+        let isSettingsLoadedFromCloud = false;
+        let isReaderFullscreen = false;
+        let activeLightboxPhotos = [];
+        let activeLightboxIndex = 0;
+        let isLightboxZoomed = false;
+
+        function spawnHeartBurst(x, y) {
+            const icons = ['❤️', '✨', '💚'];
+            for (let i = 0; i < 6; i++) {
+                const el = document.createElement('span');
+                el.className = 'click-burst-particle text-sm';
+                el.textContent = icons[i % icons.length];
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.setProperty('--tx', `${(Math.random() - 0.5) * 90}px`);
+                el.style.setProperty('--ty', `${-35 - Math.random() * 45}px`);
+                el.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 760);
+            }
+        }
+
         // Upload foto maupun video dengan proteksi timeout, dukungan cancel instan, dan kompresi otomatis
         let activeUploadBatchToken = 0;
         let activeFirebaseUploadTask = null;
@@ -2262,55 +2362,9 @@
         }
 
         // Upload foto maupun video langsung ke Firebase Storage (URL ringan, bebas batas maksimal jumlah & ukuran)
-        async function uploadMediaFileToCloud(file, folder = 'uploads', onProgress = null) {
-            const isVideo = file.type && file.type.startsWith('video/');
-            const uniqueSuffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-            const cleanBaseName = (file.name || (isVideo ? 'video.mp4' : 'photo.jpg')).replace(/[^a-zA-Z0-9._-]/g, '_');
-
-            try {
-                let uploadPayload = file;
-                let storagePath = `sanvalas_${folder}/${uniqueSuffix}_${cleanBaseName}`;
-
-                if (!isVideo) {
-                    uploadPayload = await compressImageFileToBlob(file, 1440, 0.84);
-                    storagePath = `sanvalas_${folder}/${uniqueSuffix}_${cleanBaseName.replace(/\.[^.]+$/, '')}.jpg`;
-                }
-
-                const storageRef = storage.ref().child(storagePath);
-                const uploadTask = storageRef.put(uploadPayload, {
-                    contentType: isVideo ? (file.type || 'video/mp4') : 'image/jpeg'
-                });
-
-                return await new Promise((resolve, reject) => {
-                    uploadTask.on(
-                        'state_changed',
-                        (snapshot) => {
-                            if (typeof onProgress === 'function' && snapshot.totalBytes > 0) {
-                                const pct = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                                onProgress(pct);
-                            }
-                        },
-                        (error) => reject(error),
-                        async () => {
-                            const downloadUrl = await uploadTask.snapshot.ref.getDownloadURL();
-                            resolve(downloadUrl);
-                        }
-                    );
-                });
-            } catch (storageErr) {
-                console.warn('Firebase Storage fallback:', storageErr);
-                if (!isVideo) {
-                    return await compressImageFileToDataURL(file, 900, 0.72);
-                }
-                if (file.size <= 750 * 1024) {
-                    return await new Promise((resolve) => {
-                        const r = new FileReader();
-                        r.onload = ev => resolve(ev.target.result);
-                        r.readAsDataURL(file);
-                    });
-                }
-                throw new Error('Gagal mengunggah ke Firebase Storage. Pastikan Rules Storage mengizinkan upload atau tempel link video IG / TikTok / YouTube.');
-            }
+        // Wrapper kompatibilitas jika dipanggil tanpa batchToken
+        function uploadMediaFileToCloudLegacyCompat(file, folder = 'uploads', onProgress = null) {
+            return uploadMediaFileToCloud(file, folder, onProgress, activeUploadBatchToken);
         }
 
         // ==========================================
